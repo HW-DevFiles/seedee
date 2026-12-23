@@ -22,7 +22,6 @@ type GroupProps = {
 };
 
 export function RevealGroup({ children, className, as = "div", trigger = "view" }: GroupProps) {
-  const reduced = useReducedMotion();
   const Tag = as === "ol" ? motion.ol : motion.div;
   const play =
     trigger === "mount"
@@ -30,7 +29,13 @@ export function RevealGroup({ children, className, as = "div", trigger = "view" 
       : { whileInView: "visible", viewport: { once: true, amount: 0.2 } };
 
   return (
-    <Tag className={className} variants={group} initial={reduced ? false : "hidden"} {...play}>
+    <Tag
+      className={className}
+      role={as === "ol" ? "list" : undefined}
+      variants={group}
+      initial="hidden"
+      {...play}
+    >
       {children}
     </Tag>
   );

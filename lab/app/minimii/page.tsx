@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { label: "01 / Download", body: "Download MiniMii for your Mac when it launches." },
-  { label: "02 / Add plugins", body: "Choose the plugins that fit the way you work." },
-  { label: "03 / Connect", body: "Connect your tools to bring your MiniMii into your day." },
+  { number: "01", title: "Download", body: "Download MiniMii for your Mac when it launches." },
+  { number: "02", title: "Add plugins", body: "Choose the plugins that fit the way you work." },
+  { number: "03", title: "Connect", body: "Connect your tools to bring your MiniMii into your day." },
 ];
 
 export default function MiniMii() {
@@ -81,16 +81,13 @@ export default function MiniMii() {
             </div>
 
             <RevealGroup as="ol" className="steps">
-              {steps.map((step) => {
-                const [number, title] = step.label.split(" / ");
-                return (
-                  <RevealItem as="li" key={step.label} className="step">
-                    <p className="caption">{number}</p>
-                    <h3 className="title">{title}</h3>
-                    <p className="body">{step.body}</p>
-                  </RevealItem>
-                );
-              })}
+              {steps.map((step) => (
+                <RevealItem as="li" key={step.number} className="step">
+                  <p className="caption">{step.number}</p>
+                  <h3 className="title">{step.title}</h3>
+                  <p className="body">{step.body}</p>
+                </RevealItem>
+              ))}
             </RevealGroup>
 
             <div className="closing">

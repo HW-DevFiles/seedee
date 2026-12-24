@@ -57,3 +57,10 @@ The demo provider uses built-in sample logic with no network or keys. It support
 ## Build on the foundation
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for feature ownership, authorization boundaries, migrations, design tokens, the AI seam, and deployment limitations. Feature modules belong in `src/features/<name>`; keep route files thin. Do not treat a protected layout as sufficient authorization for a server action or data query.
+
+# seedee
+Seedee: build, nurture and manage a personal creative agency (software factory) that grows into a seed-investable company
+
+## Seedee Lab site
+
+The Seedee Lab landing site lives in [`lab/`](lab/). See [`lab/README.md`](lab/README.md) for dev, build and preview steps.

@@ -32,6 +32,7 @@ export default function Home() {
       <SiteHeader>
         <a href="#work">Work</a>
         <a href="#lab">The lab</a>
+        <Link href="/redesign/zaro/">Reference</Link>
       </SiteHeader>
 
       <main id="main">

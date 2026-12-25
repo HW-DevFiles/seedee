@@ -10,13 +10,13 @@ Use `wordmark-light.svg` and `mark-light.svg` on light surfaces; `wordmark-dark.
 
 ## Palette
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| Background | `#F8F6EF` | Primary off-white surface |
-| Primary | `#355E3B` | Hunter green text, controls, strokes |
-| Heading | `#1F3D2B` | Deep green headings and dark surfaces |
-| Sage | `#DCE6D5` | Soft supporting panels |
-| Ochre | `#D6A84B` | Small decorative highlights |
+| Token      | Hex       | Use                                   |
+| ---------- | --------- | ------------------------------------- |
+| Background | `#F8F6EF` | Primary off-white surface             |
+| Primary    | `#355E3B` | Hunter green text, controls, strokes  |
+| Heading    | `#1F3D2B` | Deep green headings and dark surfaces |
+| Sage       | `#DCE6D5` | Soft supporting panels                |
+| Ochre      | `#D6A84B` | Small decorative highlights           |
 
 Use deep green or hunter green text on off-white; use off-white on either green. Both text combinations exceed WCAG AA for normal text. Ochre is decorative: do not use ochre text on off-white. Dark green may be used on sage. Parker owns final application tokens and UI integration; these assets supply the shared identity.
 

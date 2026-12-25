@@ -5,7 +5,11 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 const item: Variants = {
   hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: "easeOut" } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.48, ease: "easeOut" },
+  },
 };
 
 const group: Variants = {
@@ -21,7 +25,12 @@ type GroupProps = {
   trigger?: "mount" | "view";
 };
 
-export function RevealGroup({ children, className, as = "div", trigger = "view" }: GroupProps) {
+export function RevealGroup({
+  children,
+  className,
+  as = "div",
+  trigger = "view",
+}: GroupProps) {
   const Tag = as === "ol" ? motion.ol : motion.div;
   const play =
     trigger === "mount"
@@ -49,14 +58,31 @@ const tags = {
   div: motion.div,
 };
 
-type ItemProps<T extends keyof typeof tags> = { as: T } & ComponentPropsWithoutRef<T>;
+type ItemProps<T extends keyof typeof tags> = {
+  as: T;
+} & ComponentPropsWithoutRef<T>;
 
-export function RevealItem<T extends keyof typeof tags>({ as, ...props }: ItemProps<T>) {
+export function RevealItem<T extends keyof typeof tags>({
+  as,
+  ...props
+}: ItemProps<T>) {
   const Tag = tags[as] as typeof motion.div;
-  return <Tag data-reveal="" variants={item} {...(props as ComponentPropsWithoutRef<typeof motion.div>)} />;
+  return (
+    <Tag
+      data-reveal=""
+      variants={item}
+      {...(props as ComponentPropsWithoutRef<typeof motion.div>)}
+    />
+  );
 }
 
-export function HoverLift({ children, className }: { children: ReactNode; className?: string }) {
+export function HoverLift({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const reduced = useReducedMotion();
   return (
     <motion.div

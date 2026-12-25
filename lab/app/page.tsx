@@ -45,8 +45,8 @@ export default function Home() {
               Small software. Full of character.
             </RevealItem>
             <RevealItem as="p" className="lead">
-              Seedee is a lab for small, personal software. Thoughtfully made, from first idea to
-              everyday use.
+              Seedee is a lab for small, personal software. Thoughtfully made,
+              from first idea to everyday use.
             </RevealItem>
             <RevealItem as="a" href="#work" className="text-link ui">
               Explore the work ↓
@@ -78,12 +78,22 @@ export default function Home() {
               <RevealItem as="div">
                 <HoverLift className="card">
                   <div className="card-art">
-                    <Image src={cyrus} alt="" sizes="(min-width: 900px) 240px, 40vw" />
-                    <Image src={mags} alt="" sizes="(min-width: 900px) 240px, 40vw" />
+                    <Image
+                      src={cyrus}
+                      alt=""
+                      sizes="(min-width: 900px) 240px, 40vw"
+                    />
+                    <Image
+                      src={mags}
+                      alt=""
+                      sizes="(min-width: 900px) 240px, 40vw"
+                    />
                   </div>
                   <div className="card-body">
                     <h3 className="product">MiniMii</h3>
-                    <p className="body">A little character. A companion for your desktop.</p>
+                    <p className="body">
+                      A little character. A companion for your desktop.
+                    </p>
                     <p className="card-meta ui">
                       <span>macOS + iPhone</span>
                       <span className="status">Coming soon</span>
@@ -103,7 +113,9 @@ export default function Home() {
                   </div>
                   <div className="card-body">
                     <h3 className="product">Seedee app</h3>
-                    <p className="body">Build, nurture and manage your personal creative agency.</p>
+                    <p className="body">
+                      Build, nurture and manage your personal creative agency.
+                    </p>
                     <p className="card-meta ui">
                       <span>Creative-factory software</span>
                       <span className="status">In the lab</span>
@@ -122,7 +134,9 @@ export default function Home() {
               <h2 id="lab-title" className="heading">
                 Care in the small things.
               </h2>
-              <p className="lead">Useful tools. Familiar faces. Room to make something your own.</p>
+              <p className="lead">
+                Useful tools. Familiar faces. Room to make something your own.
+              </p>
             </div>
 
             <div className="beliefs">

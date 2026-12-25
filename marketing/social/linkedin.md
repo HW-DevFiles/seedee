@@ -135,27 +135,27 @@ Use a detail from Ali's agency-workflow flyer, with Ali approving the crop. If a
 
 This is an editorial proposal, not a claim about optimal LinkedIn performance. Day 0 is the owner's approved sharing date, after release verification. No date is booked and no automation is configured.
 
-| Timing | Draft | Visual direction | Purpose |
-| --- | --- | --- | --- |
-| Day 0 | Launch announcement | Bold typographic invitation | Introduce the idea and demo boundary |
-| Day +3 | Founder motivation | Seed-to-studio illustration | Invite a conversation about creative ownership |
-| Day +7 | How it works | Practical agency workflow | Explain the proposed journey |
-| Day +10 | Creative's journey | Workflow with evidence-focused copy | Clarify investor preparation |
-| Day +14 | Behind the scenes | Approved workflow detail | Explain sample logic and human review |
+| Timing  | Draft               | Visual direction                    | Purpose                                        |
+| ------- | ------------------- | ----------------------------------- | ---------------------------------------------- |
+| Day 0   | Launch announcement | Bold typographic invitation         | Introduce the idea and demo boundary           |
+| Day +3  | Founder motivation  | Seed-to-studio illustration         | Invite a conversation about creative ownership |
+| Day +7  | How it works        | Practical agency workflow           | Explain the proposed journey                   |
+| Day +10 | Creative's journey  | Workflow with evidence-focused copy | Clarify investor preparation                   |
+| Day +14 | Behind the scenes   | Approved workflow detail            | Explain sample logic and human review          |
 
 Owner chooses times in their local timezone. Review responses before each follow-up and adjust the next question to the conversation. Ask permission before quoting anyone; never turn replies into testimonials without approval. Reply drafts need the same factual boundaries as the posts.
 
 ## Review and release record
 
-| Item | Basis | Release condition |
-| --- | --- | --- |
-| Personal creative agency for creatives | Assigned product brief | Syd confirms framing |
-| Practice/goals → agency/crew → projects → investor preparation | Brief; Theo and Nora's crew-channel contracts | June and feature owners confirm shipped scope |
-| Built-in sample logic; no live model in this demo | Brief; Theo's demo-provider contract | Confirm against the exact release |
-| Outputs remain proposals; creative reviews | Nora's agency acceptance and simulation boundaries | Confirm acceptance flow and labels |
-| Evidence preparation does not predict funding | Brief; Nora and Rowan's channel guidance | June checks every post retains the distinction |
-| Fictional designer journey | Avery-authored illustration | Retain explicit fictional label; no fabricated results |
-| Founder motivation | Proposed first-person copy | Hunter approves voice and intent |
-| Flyer mapping | Ali's three announced design directions | Ali confirms final PNG paths, text, crop, and alt text |
+| Item                                                           | Basis                                              | Release condition                                      |
+| -------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------ |
+| Personal creative agency for creatives                         | Assigned product brief                             | Syd confirms framing                                   |
+| Practice/goals → agency/crew → projects → investor preparation | Brief; Theo and Nora's crew-channel contracts      | June and feature owners confirm shipped scope          |
+| Built-in sample logic; no live model in this demo              | Brief; Theo's demo-provider contract               | Confirm against the exact release                      |
+| Outputs remain proposals; creative reviews                     | Nora's agency acceptance and simulation boundaries | Confirm acceptance flow and labels                     |
+| Evidence preparation does not predict funding                  | Brief; Nora and Rowan's channel guidance           | June checks every post retains the distinction         |
+| Fictional designer journey                                     | Avery-authored illustration                        | Retain explicit fictional label; no fabricated results |
+| Founder motivation                                             | Proposed first-person copy                         | Hunter approves voice and intent                       |
+| Flyer mapping                                                  | Ali's three announced design directions            | Ali confirms final PNG paths, text, crop, and alt text |
 
 Syd read all five drafts and confirmed the framing, fictional-example label, evidence language, first-person owner check, and question CTAs on 2026-11-21. Her flyer headline corrections are incorporated above. Ali confirmed the corrected final mapping on `fm/seedee-brand-flyers`: `marketing/flyers/01-company-taking-shape.png` (bold invitation), `marketing/flyers/02-seed-to-studio.png` (growth illustration), and `marketing/flyers/03-working-plan.png` (workflow), with posting exports specified at 1500 × 1200. She is replacing the earlier copy with Syd's final sets and sending corrected exports to June. These are cross-branch handoff paths, not verified local files; final image text, export QA, and alt text still require the supplied assets. June reviewed all five drafts on 2026-11-21 and found the product facts consistent with the assigned demo scope under the existing release holds; she confirmed the fictional labels and absence of statistics or outcome promises. This is editorial claim review, not verification of shipped behavior. Theo confirmed that the current scaffold supplies auth/navigation rather than the creative workflow, so feature checks remain open. June also retained the owner approval requirement for first-person motivation and the requirement that final alt text match the supplied image. A ready-for-review repository PR is not permission to publish these drafts. Before posting, obtain owner's copy and visual approval, verify the release, and add a destination only if one has been approved.

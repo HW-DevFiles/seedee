@@ -22,7 +22,13 @@ export function SiteHeader({ children }: { children: ReactNode }) {
   );
 }
 
-export function SiteFooter({ heading, children }: { heading: string; children?: ReactNode }) {
+export function SiteFooter({
+  heading,
+  children,
+}: {
+  heading: string;
+  children?: ReactNode;
+}) {
   return (
     <footer className="site-footer">
       <div className="container">

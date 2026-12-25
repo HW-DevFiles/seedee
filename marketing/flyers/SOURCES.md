@@ -1,12 +1,12 @@
 # Sources and rights
 
-| Asset | Origin | Rights / record |
-| --- | --- | --- |
-| Seedee seed/studio mark, geometric illustration, cards, layout | Original artwork by Ali for this Seedee assignment, authored as vector paths in `build.py` | Created for this repository; no stock imagery or third-party artwork |
-| Wordmark lettering and all flyer typography | Manrope, Google Fonts distribution; upstream project by Mikhail Sharanda and collaborators | SIL Open Font License 1.1; full copyright and license in `../../brand/fonts/OFL-Manrope.txt` |
-| Headlines, bodies, CTA, demo disclosures | Syd's final `marketing/copy/flyers.md`, branch `fm/seedee-launch-copy` | Project editorial contribution; final three sets supersede early crew-channel options |
-| Extra line “A little seed. Room to grow.”, workflow illustration label | Original Ali layout copy | Positioning / illustration label; no factual outcome claim |
-| Source repository address | Assignment's public repository `HW-DevFiles/seedee` | Printed only as a source label, not a live demo URL |
+| Asset                                                                  | Origin                                                                                     | Rights / record                                                                              |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Seedee seed/studio mark, geometric illustration, cards, layout         | Original artwork by Ali for this Seedee assignment, authored as vector paths in `build.py` | Created for this repository; no stock imagery or third-party artwork                         |
+| Wordmark lettering and all flyer typography                            | Manrope, Google Fonts distribution; upstream project by Mikhail Sharanda and collaborators | SIL Open Font License 1.1; full copyright and license in `../../brand/fonts/OFL-Manrope.txt` |
+| Headlines, bodies, CTA, demo disclosures                               | Syd's final `marketing/copy/flyers.md`, branch `fm/seedee-launch-copy`                     | Project editorial contribution; final three sets supersede early crew-channel options        |
+| Extra line “A little seed. Room to grow.”, workflow illustration label | Original Ali layout copy                                                                   | Positioning / illustration label; no factual outcome claim                                   |
+| Source repository address                                              | Assignment's public repository `HW-DevFiles/seedee`                                        | Printed only as a source label, not a live demo URL                                          |
 
 Font download URLs:
 

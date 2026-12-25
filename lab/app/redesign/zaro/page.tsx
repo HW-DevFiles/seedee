@@ -32,7 +32,8 @@ const sections: Section[] = [
 
 export const metadata = {
   title: "Zaro reference — Seedee redesign",
-  description: "Reference sections collected from Zaro on Mobbin for the seedee.ai redesign.",
+  description:
+    "Reference sections collected from Zaro on Mobbin for the seedee.ai redesign.",
 };
 
 export default function ZaroReference() {
@@ -51,8 +52,9 @@ export default function ZaroReference() {
               Zaro, section by section.
             </h1>
             <p className="lead">
-              Collected from Mobbin for the seedee.ai redesign. Twenty-two sections, in page
-              order, as visual reference — not yet applied to this site.
+              Collected from Mobbin for the seedee.ai redesign. Twenty-two
+              sections, in page order, as visual reference — not yet applied to
+              this site.
             </p>
             <a href="#sections" className="text-link ui">
               Jump to the sections ↓
@@ -60,7 +62,11 @@ export default function ZaroReference() {
           </div>
         </section>
 
-        <section id="sections" className="section zaro-index" aria-labelledby="zaro-sections-title">
+        <section
+          id="sections"
+          className="section zaro-index"
+          aria-labelledby="zaro-sections-title"
+        >
           <div className="container">
             <div className="section-head">
               <p className="caption">01 / Reference</p>
@@ -89,7 +95,9 @@ export default function ZaroReference() {
                       />
                     </a>
                     <figcaption className="ui">
-                      <span className="status">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="status">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                       <span>{section.label}</span>
                     </figcaption>
                   </figure>

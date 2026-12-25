@@ -11,7 +11,8 @@
   --content: 1200px;
   --gutter: 24px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 

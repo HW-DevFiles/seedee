@@ -1,6 +1,6 @@
 # Introducing Seedee: give your creative practice a company to grow into
 
-*Editorial launch draft for owner review. Capability claims await June's check against the review build; this is not a publication or availability announcement. The article runs from the opening paragraph through the final CTA. Editorial notes below are not part of the article.*
+_Editorial launch draft for owner review. Capability claims await June's check against the review build; this is not a publication or availability announcement. The article runs from the opening paragraph through the final CTA. Editorial notes below are not part of the article._
 
 A creative practice starts with the work: the thing you make, the problems you notice, the people you want to serve. A company asks you to make another set of choices. What will you offer? How will the work move from an idea to a project? What needs your attention now, and what would help you decide where to grow?
 

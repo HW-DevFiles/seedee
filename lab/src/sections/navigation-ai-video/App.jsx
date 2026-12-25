@@ -227,11 +227,10 @@ export default function App() {
         onPointerEnter={move}
         onPointerLeave={leave}
       >
-        <div className="art">
-          <img
-            src="https://assets.21st.dev/42nd/studio/f48805fb9498e89855a9b273b7cc10a16aecc0f53186935f4b5271040549d3f2/assets/timeline.svg"
-            alt=""
-          />
+        <div className="meadow-art" aria-hidden="true">
+          <img className="meadow-hills" src="/meadow.webp" alt="" />
+          <img className="mii mii-left" src="/cyrus.png" alt="" />
+          <img className="mii mii-right" src="/mags.png" alt="" />
         </div>
         <div ref={line} className="scrubber" aria-hidden="true">
           <span>00:00</span>

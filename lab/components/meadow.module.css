@@ -1,0 +1,116 @@
+.meadow {
+  --size: clamp(190px, min(17.5vw, 28svh), 266px);
+  --ground: clamp(30px, 3vw, 58px);
+  height: calc(var(--size) + var(--ground) + 20px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: var(--ground);
+  pointer-events: none;
+}
+
+.hills {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  height: clamp(340px, 33.33vw, 575px);
+  mask-image: linear-gradient(transparent, black 17%);
+}
+
+.pair,
+.figure {
+  position: relative;
+  height: var(--size);
+}
+.pair {
+  display: flex;
+}
+.figure {
+  width: calc(var(--size) * 0.67);
+}
+.figure img {
+  position: relative;
+  width: 100%;
+}
+.figure::before {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  height: 8%;
+  background: radial-gradient(ellipse closest-side, #34482565, transparent);
+  mix-blend-mode: multiply;
+}
+
+.cyrus,
+.mags {
+  position: absolute;
+  width: 32%;
+  top: 15%;
+  fill: none;
+  stroke: var(--hunter);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cyrus {
+  right: 101%;
+}
+.mags {
+  left: 101%;
+  top: 10%;
+}
+.butterfly {
+  position: absolute;
+  bottom: 85%;
+  left: 16%;
+  width: clamp(72px, 7.5vw, 120px);
+}
+@media (max-width: 900px) {
+  .hills {
+    width: 112%;
+    max-width: none;
+    height: 330px;
+  }
+  .butterfly {
+    left: 10%;
+    width: 70px;
+  }
+}
+
+@media (max-width: 640px) {
+  .meadow {
+    --size: clamp(144px, 42vw, 192px);
+    --ground: 26px;
+    height: calc(var(--size) + 70px);
+  }
+  .hills {
+    height: 220px;
+    width: 117%;
+  }
+  .cyrus,
+  .mags {
+    width: 30%;
+    stroke-width: 2.85;
+  }
+  .cyrus {
+    right: 97%;
+  }
+  .mags {
+    left: 97%;
+  }
+  .butterfly {
+    left: 6%;
+    bottom: 80%;
+    width: 54px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .hills img {
+    object-fit: cover;
+    object-position: center 83%;
+  }
+}

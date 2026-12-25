@@ -1,0 +1,132 @@
+.features {
+  text-align: center;
+  background: #f6f8f1;
+}
+.features p:first-child {
+  justify-content: center;
+}
+.features h2 + p {
+  margin-inline: auto;
+}
+.frame {
+  --inset: clamp(10px, 1.2vw, 16px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--inset);
+  padding: var(--inset);
+  background: #e4ebdb;
+  border-radius: calc(16px + var(--inset));
+  text-align: left;
+}
+.feature {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 36px) clamp(20px, 2.2vw, 32px) 24px;
+  border-radius: 16px;
+  background: var(--white);
+  overflow: hidden;
+}
+.feature p {
+  margin-block: 12px 30px;
+  font-size: 16px;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(120px, 13vw, 174px);
+  margin-top: auto;
+}
+.art::before {
+  position: absolute;
+  inset: -15px;
+  content: "";
+  background: radial-gradient(#dce3d9 1px, transparent 1.25px) 50% 50% / 14px
+    14px;
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 75%);
+}
+.window,
+.art svg,
+.network {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+}
+.window {
+  width: 88%;
+  max-width: 228px;
+  aspect-ratio: 1.6;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 10px 26px #33492316,
+    0 2px 6px #3349230d;
+}
+.toolbar {
+  display: flex;
+  gap: 5px;
+  background: #f6f7f3;
+  border-radius: 12px 12px 0 0;
+  padding: 5% 7%;
+}
+.toolbar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #afc2a4;
+}
+.document {
+  padding: 9% 10%;
+}
+.document span {
+  display: block;
+  background: #e5ebdf;
+  margin-bottom: 5%;
+  height: 5px;
+  border-radius: 5px;
+  width: 68%;
+}
+.document span:first-child {
+  width: 40%;
+  height: 8px;
+  background: #a8bf9c;
+  margin-bottom: 8%;
+}
+.document span:last-child {
+  width: 42%;
+}
+.window img {
+  position: absolute;
+  width: 40%;
+  bottom: -8%;
+  right: -3%;
+}
+.network img {
+  position: absolute;
+  width: 28%;
+  inset: 23% auto auto 36%;
+  border-radius: 23%;
+  box-shadow: 0 6px 12px #4f381526;
+}
+.art svg {
+  display: block;
+  filter: drop-shadow(0 6px 4px #305d2310);
+}
+.link {
+  margin-top: 28px;
+}
+
+@media (max-width: 850px) {
+  .frame {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .feature {
+    padding: 26px 24px;
+  }
+  .art {
+    height: 152px;
+  }
+}

@@ -32,10 +32,11 @@ export function RevealGroup({
   trigger = "view",
 }: GroupProps) {
   const Tag = as === "ol" ? motion.ol : motion.div;
+  const reduced = useReducedMotion();
   const play =
-    trigger === "mount"
+    reduced || trigger === "mount"
       ? { animate: "visible" }
-      : { whileInView: "visible", viewport: { once: true, amount: 0.2 } };
+      : { whileInView: "visible", viewport: { once: true } };
 
   return (
     <Tag

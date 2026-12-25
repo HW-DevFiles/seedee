@@ -1,0 +1,74 @@
+.cases {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 88px);
+}
+.list {
+  margin-top: clamp(28px, 3vw, 44px);
+  border-top: 1px solid var(--hairline);
+}
+.list details {
+  border-bottom: 1px solid var(--hairline);
+}
+.list summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  padding: 20px 0;
+  line-height: 1.3;
+}
+.list summary span {
+  font: 14px var(--font-mono);
+  color: var(--muted);
+}
+.list summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 4px auto;
+  border: solid var(--hunter);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.list details[open] summary::after {
+  transform: rotate(225deg);
+  margin-bottom: -4px;
+}
+.list summary:hover {
+  color: var(--hunter);
+}
+.list p {
+  margin: -4px 22px 24px 35px;
+  font-size: 16px;
+}
+.scene {
+  position: relative;
+}
+.desk {
+  width: 100%;
+  border-radius: var(--radius);
+}
+.cyrus,
+.mags {
+  position: absolute;
+  width: 10.5%;
+  top: 25%;
+  right: 26%;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.cases:has(details:nth-child(2)[open]) .cyrus,
+.cases:has(details:nth-child(3)[open]) .mags {
+  opacity: 1;
+}
+@media (max-width: 840px) {
+  .cases {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+  }
+}

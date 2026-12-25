@@ -1,8 +1,12 @@
 # Seedee Lab site
 
-The single-scroll landing site for Seedee, the lab that products such as MiniMii ship out of. It is built with Next.js (App Router), React and Motion and exported as a static site.
+Seedee’s independent software lab and MiniMii product site. Next.js exports the React pages and Motion interactions as a static site.
 
-Routes: `/` (landing, with `#work` and `#lab` anchors) and `/minimii/` (product page, with a `#how-it-works` anchor).
+## Routes
+
+- `/` introduces the projects at `#work`, with an expandable comparison at `#compare`. Other anchors include `#seedee-app`, `#features`, `#use-cases`, `#lab`, `#faq` and `#contact`.
+- `/minimii/` describes the product and its planned setup at `#how-it-works`.
+- `/redesign/zaro/` keeps the 22 reference captures in a gallery at `#sections`. Only this route uses the files in `public/zaro/`.
 
 ## Develop
 
@@ -38,7 +42,7 @@ npm run check      # lint, typecheck and build together
 
 ## Notes
 
-- Text uses the native system sans stack; no webfonts are bundled.
-- Entrances respect `prefers-reduced-motion`: content is fully visible at first paint and hover movement is off.
-- `assets/` holds the only images used: the Cyrus and Mags character renders and the MiniMii app icon.
-- The domain and contact lines are placeholders. Nothing here downloads, signs up or sends data.
+- The global styles in `app/globals.css` define the palette, native system fonts, spacing, buttons and shared navigation. CSS modules hold page and section styles.
+- The mobile menu, project comparison, use cases and FAQ use native disclosure controls. Reduced motion keeps content visible at first paint and disables hover movement and smooth scrolling.
+- [Local artwork](assets/README.md) includes two illustrated backgrounds alongside the original characters and app icon.
+- MiniMii is coming soon and the Seedee app is in the lab. Until a public contact address is available, the contact section in `components/questions.tsx` directs readers to the FAQ.

@@ -1,33 +1,32 @@
 import Image from "next/image";
-import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site";
-import { RevealGroup, RevealItem } from "@/components/motion";
+import styles from "./gallery.module.css";
 
-type Section = { file: string; label: string };
+type Section = { file: string; label: string; height: number };
 
 const sections: Section[] = [
-  { file: "02-navigation.webp", label: "Navigation" },
-  { file: "01-features-a.webp", label: "Features — A" },
-  { file: "04-features-b.webp", label: "Features — B" },
-  { file: "06-features-c.webp", label: "Features — C" },
-  { file: "14-features-d.webp", label: "Features — D" },
-  { file: "18-features-e.webp", label: "Features — E" },
-  { file: "21-features-f.webp", label: "Features — F" },
-  { file: "08-comparison-a.webp", label: "Comparison — A" },
-  { file: "11-comparison-b.webp", label: "Comparison — B" },
-  { file: "15-comparison-c.webp", label: "Comparison — C" },
-  { file: "17-comparison-d.webp", label: "Comparison — D" },
-  { file: "22-comparison-e.webp", label: "Comparison — E" },
-  { file: "09-use-cases-a.webp", label: "Use cases — A" },
-  { file: "19-use-cases-b.webp", label: "Use cases — B" },
-  { file: "12-how-it-works.webp", label: "How it works" },
-  { file: "16-stats-cta.webp", label: "Stats + CTA" },
-  { file: "05-cta.webp", label: "CTA" },
-  { file: "03-faq.webp", label: "FAQ" },
-  { file: "13-contact-a.webp", label: "Contact — A" },
-  { file: "20-contact-b.webp", label: "Contact — B" },
-  { file: "10-blog.webp", label: "Blog" },
-  { file: "07-footer.webp", label: "Footer" },
+  { file: "02-navigation.webp", label: "Navigation", height: 1325 },
+  { file: "01-features-a.webp", label: "Features — A", height: 1400 },
+  { file: "04-features-b.webp", label: "Features — B", height: 1325 },
+  { file: "06-features-c.webp", label: "Features — C", height: 1124 },
+  { file: "14-features-d.webp", label: "Features — D", height: 923 },
+  { file: "18-features-e.webp", label: "Features — E", height: 918 },
+  { file: "21-features-f.webp", label: "Features — F", height: 2278 },
+  { file: "08-comparison-a.webp", label: "Comparison — A", height: 1325 },
+  { file: "11-comparison-b.webp", label: "Comparison — B", height: 1690 },
+  { file: "15-comparison-c.webp", label: "Comparison — C", height: 1157 },
+  { file: "17-comparison-d.webp", label: "Comparison — D", height: 939 },
+  { file: "22-comparison-e.webp", label: "Comparison — E", height: 1320 },
+  { file: "09-use-cases-a.webp", label: "Use cases — A", height: 1325 },
+  { file: "19-use-cases-b.webp", label: "Use cases — B", height: 1325 },
+  { file: "12-how-it-works.webp", label: "How it works", height: 3205 },
+  { file: "16-stats-cta.webp", label: "Stats + CTA", height: 1149 },
+  { file: "05-cta.webp", label: "CTA", height: 823 },
+  { file: "03-faq.webp", label: "FAQ", height: 740 },
+  { file: "13-contact-a.webp", label: "Contact — A", height: 1051 },
+  { file: "20-contact-b.webp", label: "Contact — B", height: 1068 },
+  { file: "10-blog.webp", label: "Blog", height: 963 },
+  { file: "07-footer.webp", label: "Footer", height: 930 },
 ];
 
 export const metadata = {
@@ -39,24 +38,20 @@ export const metadata = {
 export default function ZaroReference() {
   return (
     <>
-      <SiteHeader>
-        <Link href="/">Home</Link>
-        <Link href="/redesign/zaro/">Reference</Link>
-      </SiteHeader>
+      <SiteHeader />
 
       <main id="main">
-        <section className="hero" aria-labelledby="zaro-title">
+        <section className="section" aria-labelledby="zaro-title">
           <div className="container">
-            <p className="caption">Redesign reference</p>
-            <h1 id="zaro-title" className="display">
+            <p className="eyebrow">Redesign reference</p>
+            <h1 id="zaro-title" className="heading">
               Zaro, section by section.
             </h1>
-            <p className="lead">
+            <p className={`lead ${styles.description}`}>
               Collected from Mobbin for the seedee.ai redesign. Twenty-two
-              sections, in page order, as visual reference — not yet applied to
-              this site.
+              sections, in page order, for visual reference.
             </p>
-            <a href="#sections" className="text-link ui">
+            <a href="#sections" className="text-link">
               Jump to the sections ↓
             </a>
           </div>
@@ -64,51 +59,47 @@ export default function ZaroReference() {
 
         <section
           id="sections"
-          className="section zaro-index"
+          className={styles.index}
           aria-labelledby="zaro-sections-title"
         >
           <div className="container">
             <div className="section-head">
-              <p className="caption">01 / Reference</p>
+              <p className="eyebrow">01 / Reference</p>
               <h2 id="zaro-sections-title" className="heading">
                 The source material.
               </h2>
             </div>
 
-            <RevealGroup className="zaro-grid">
+            <div className={styles.grid}>
               {sections.map((section, index) => (
-                <RevealItem key={section.file} as="div">
-                  <figure className="zaro-item">
-                    <a
-                      href={`/zaro/${section.file}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open ${section.label} reference full size`}
-                    >
-                      <Image
-                        src={`/zaro/${section.file}`}
-                        alt={`Zaro reference — ${section.label}`}
-                        width={1920}
-                        height={1080}
-                        sizes="(min-width: 900px) 560px, 100vw"
-                        loading={index < 2 ? "eager" : "lazy"}
-                      />
-                    </a>
-                    <figcaption className="ui">
-                      <span className="status">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span>{section.label}</span>
-                    </figcaption>
-                  </figure>
-                </RevealItem>
+                <figure key={section.file}>
+                  <a
+                    href={`/zaro/${section.file}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${section.label} reference full size`}
+                  >
+                    <Image
+                      src={`/zaro/${section.file}`}
+                      alt={`Zaro reference — ${section.label}`}
+                      width={1920}
+                      height={section.height}
+                      sizes="(min-width: 900px) 560px, 100vw"
+                      loading={index < 2 ? "eager" : "lazy"}
+                    />
+                  </a>
+                  <figcaption>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{section.label}</span>
+                  </figcaption>
+                </figure>
               ))}
-            </RevealGroup>
+            </div>
           </div>
         </section>
       </main>
 
-      <SiteFooter heading="Good ideas start small." />
+      <SiteFooter />
     </>
   );
 }

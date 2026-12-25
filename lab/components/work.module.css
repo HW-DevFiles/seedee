@@ -1,0 +1,206 @@
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.featured,
+.card {
+  height: 100%;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  aspect-ratio: 2 / 1;
+  background: radial-gradient(#ffffff66, transparent 65%), var(--tint);
+}
+.apricot {
+  --tint: #fae9d4;
+  color: #da9649;
+}
+.sage {
+  --tint: #dfebd5;
+  color: #709261;
+}
+.orbits {
+  position: absolute;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid currentColor;
+  color: color-mix(in srgb, currentColor 24%, transparent);
+  box-shadow:
+    0 0 0 40px #ffffff26,
+    0 0 0 80px #ffffff26;
+}
+.orbits::before,
+.orbits::after {
+  content: "";
+  border-radius: 50%;
+  border: 1px solid;
+  position: absolute;
+  inset: -40px;
+}
+.orbits::after {
+  inset: -80px;
+}
+.orbits svg {
+  position: absolute;
+  width: 155%;
+  inset: 0 auto auto -27.5%;
+  color: color-mix(in srgb, currentColor 75%, #8f833c 25%);
+}
+.appIcon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(88px, 24%, 140px);
+  aspect-ratio: 1;
+  border-radius: 23%;
+  color: var(--sage);
+  box-shadow:
+    0 16px 22px -10px #66300d52,
+    0 2px 4px #60301418;
+}
+.sage .appIcon {
+  box-shadow:
+    0 16px 22px -10px #183d2359,
+    0 2px 4px #11281818,
+    inset 0 2px 3px #ffffff40;
+  background: linear-gradient(145deg, #568454, #2a512e 75%);
+}
+.appIcon svg {
+  width: 64%;
+  height: 64%;
+}
+.copy {
+  padding: clamp(22px, 2.65vw, 40px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.row h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.row span {
+  font-size: 13px;
+  background: #f2f6ec;
+  border-radius: 16px;
+  padding: 5px 12px;
+}
+.projects > div + div .row span {
+  background: var(--off-white);
+  color: #715333;
+}
+.projects > div + div .row span::before {
+  background: #c1883f;
+}
+.copy p {
+  margin: 14px 0 18px;
+}
+.copy a {
+  align-self: start;
+  margin-top: auto;
+}
+.featured a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.featured .card:has(:focus-visible) {
+  outline: 3px solid var(--hunter);
+  outline-offset: 4px;
+}
+.featured a:focus-visible {
+  outline: none;
+}
+.comparison {
+  margin-top: 24px;
+}
+.comparison summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline: auto;
+  width: fit-content;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--hunter);
+}
+.comparison summary span {
+  display: flex;
+}
+.comparison[open] summary span {
+  transform: rotate(180deg);
+}
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+  font-size: clamp(14px, 1.35vw, 17px);
+  margin-top: 28px;
+}
+.comparison caption {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.comparison th,
+.comparison td {
+  padding: clamp(14px, 2vw, 24px) clamp(6px, 1.8vw, 24px);
+  border: 1px solid var(--hairline);
+  line-height: 1.4;
+}
+.comparison tr > :first-child {
+  width: 23%;
+  padding-left: 0;
+  border-left: none;
+  overflow-wrap: anywhere;
+}
+.comparison tr > :nth-child(2) {
+  background: #f3f7ec;
+}
+.comparison tr > :last-child {
+  border-right: none;
+}
+.comparison th {
+  font-weight: 600;
+}
+.comparison thead th {
+  font-size: 1.15em;
+}
+
+@media (max-width: 740px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .comparison tr > :first-child {
+    width: 26%;
+  }
+}

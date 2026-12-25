@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Arrow } from "@/components/icons";
 import { RevealGroup, RevealItem } from "@/components/motion";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import cyrus from "@/assets/cyrus.png";
 import mags from "@/assets/mags.png";
 import icon from "@/assets/minimii-icon.png";
+import styles from "./minimii.module.css";
 
 export const metadata: Metadata = {
   title: "MiniMii — A Seedee product",
@@ -15,81 +17,127 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    number: "01",
     title: "Download",
     body: "Download MiniMii for your Mac when it launches.",
+    icon: (
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+    ),
   },
   {
-    number: "02",
     title: "Add plugins",
     body: "Choose the plugins that fit the way you work.",
+    icon: (
+      <>
+        <rect x="3" y="3" width="7" height="7" rx="2" />
+        <rect x="14" y="3" width="7" height="7" rx="2" />
+        <rect x="3" y="14" width="7" height="7" rx="2" />
+        <path d="M14 17.5h7m-3.5-3.5v7" />
+      </>
+    ),
   },
   {
-    number: "03",
     title: "Connect",
     body: "Connect your tools to bring your MiniMii into your day.",
+    icon: (
+      <path d="m9 15 6-6m-8 1L5 12a5 5 0 0 0 7 7l2-2m3-3 2-2a5 5 0 0 0-7-7l-2 2" />
+    ),
   },
 ];
+
+function CharacterWindow() {
+  return (
+    <div className={styles.window}>
+      <div className={styles.toolbar}>
+        <span />
+        Made in the Seedee lab.
+      </div>
+      <div className={styles.stage}>
+        {[
+          {
+            name: "Cyrus",
+            image: cyrus,
+            alt: "MiniMii with short curls and a green dress",
+          },
+          {
+            name: "Mags",
+            image: mags,
+            alt: "MiniMii waving, with glasses and long dark hair",
+          },
+        ].map(({ name, image, alt }) => (
+          <figure className={styles.character} key={name}>
+            <Image
+              src={image}
+              alt={alt}
+              sizes="(min-width: 900px) 220px, (min-width: 640px) 210px, 36vw"
+              priority
+            />
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))}
+        <svg
+          className={styles.wave}
+          viewBox="0 0 36 42"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 14 9 2m4 19 16-13m-9 24 13-2"
+            stroke="currentColor"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 export default function MiniMii() {
   return (
     <>
-      <SiteHeader>
-        <Link href="/">← All work</Link>
-      </SiteHeader>
-
+      <SiteHeader />
       <main id="main">
-        <section className="product-hero" aria-labelledby="product-title">
-          <div className="container product-hero-grid">
-            <RevealGroup trigger="mount">
-              <RevealItem as="p" className="caption">
-                A Seedee product
+        <section className={styles.hero} aria-labelledby="product-title">
+          <div className={`container ${styles.grid}`}>
+            <RevealGroup trigger="mount" className={styles.intro}>
+              <RevealItem as="div" className={styles.product}>
+                <Image src={icon} alt="" width={56} height={56} priority />
+                <div>
+                  <p className={styles.name}>MiniMii</p>
+                  <p className={styles.byline}>A Seedee product</p>
+                </div>
               </RevealItem>
-              <RevealItem as="div" className="product-id">
-                <Image src={icon} alt="" width={64} height={64} priority />
-                <p className="product">MiniMii</p>
-              </RevealItem>
-              <RevealItem as="h1" id="product-title" className="display">
-                A familiar face for your desktop.
+              <RevealItem
+                as="h1"
+                id="product-title"
+                className={`display ${styles.headline}`}
+              >
+                A familiar face <span>for your desktop.</span>
               </RevealItem>
               <RevealItem as="p" className="lead">
                 A small illustrated companion that lives alongside your work.
                 Add plugins and connect the tools you choose.
               </RevealItem>
-              <RevealItem as="p" className="card-meta ui">
-                <span>macOS + iPhone</span>
+              <RevealItem as="p" className={styles.availability}>
                 <span className="status">Coming soon</span>
+                <span>macOS + iPhone</span>
               </RevealItem>
-              <RevealItem as="a" href="#how-it-works" className="text-link ui">
-                See how it will work ↓
+              <RevealItem as="a" href="#how-it-works" className="button">
+                See how it will work <Arrow direction="down" />
               </RevealItem>
             </RevealGroup>
-
-            <div className="character-stage">
-              <Image
-                src={cyrus}
-                alt="Cyrus, an illustrated MiniMii character"
-                sizes="(min-width: 900px) 220px, 40vw"
-                priority
-              />
-              <Image
-                src={mags}
-                alt="Mags, an illustrated MiniMii character"
-                sizes="(min-width: 900px) 220px, 40vw"
-                priority
-              />
-            </div>
+            <CharacterWindow />
           </div>
         </section>
 
         <section
           id="how-it-works"
-          className="section"
+          className={`section ${styles.setup}`}
           aria-labelledby="how-title"
         >
           <div className="container">
-            <div className="section-head">
-              <p className="caption">01 / How it works</p>
+            <div className={styles.heading}>
+              <p className="eyebrow">How it works</p>
               <h2 id="how-title" className="heading">
                 Make room for your MiniMii.
               </h2>
@@ -97,33 +145,47 @@ export default function MiniMii() {
                 The planned setup. MiniMii is still in development.
               </p>
             </div>
-
-            <RevealGroup as="ol" className="steps">
-              {steps.map((step) => (
-                <RevealItem as="li" key={step.number} className="step">
-                  <p className="caption">{step.number}</p>
+            <RevealGroup as="ol" className={styles.steps}>
+              {steps.map((step, index) => (
+                <RevealItem as="li" key={step.title} className={styles.step}>
+                  <div className={styles.stepTop} aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      {step.icon}
+                    </svg>
+                    <span className="eyebrow">0{index + 1}</span>
+                  </div>
                   <h3 className="title">{step.title}</h3>
                   <p className="body">{step.body}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
+          </div>
+        </section>
 
-            <div className="closing">
-              <h2 className="heading">Still growing in the lab.</h2>
-              <p className="body">
+        <section className="section" aria-labelledby="closing-title">
+          <div className={`container ${styles.closing}`}>
+            <div>
+              <h2 id="closing-title" className="heading">
+                Still growing in the lab.
+              </h2>
+              <p className="lead">
                 MiniMii is coming soon. A little company for the work ahead.
               </p>
-              <p className="status ui">Coming soon</p>
             </div>
+            <Link href="/#work" className="button">
+              <Arrow direction="left" /> Back to all work
+            </Link>
           </div>
         </section>
       </main>
-
-      <SiteFooter heading="Made in the Seedee lab.">
-        <Link href="/" className="text-link ui">
-          ← Back to all work
-        </Link>
-      </SiteFooter>
+      <SiteFooter />
     </>
   );
 }

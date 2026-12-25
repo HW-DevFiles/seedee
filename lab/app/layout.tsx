@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <noscript>
           <style>
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </style>
         </noscript>
       </head>
-      <body>
+      <body id="top">
         <a className="skip-link" href="#main">
           Skip to content
         </a>

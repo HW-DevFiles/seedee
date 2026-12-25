@@ -1,0 +1,121 @@
+.hero {
+  overflow: clip;
+  text-align: center;
+  padding-top: clamp(32px, min(4.8vw, 18svh - 88px), 76px);
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  padding-inline: 16px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--hairline);
+  padding: 6px 14px;
+  background: #f8faf4;
+  border-radius: 24px;
+  color: var(--hunter);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5a8c50;
+  box-shadow: 0 0 0 4px #e4eedc;
+}
+.intro h1 {
+  margin-block: 22px 20px;
+}
+.intro h1 span {
+  display: block;
+  color: var(--hunter);
+}
+.intro p:last-of-type {
+  text-wrap: balance;
+  max-width: 465px;
+  margin-inline: auto;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 56px;
+  }
+  .kicker {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+  .intro h1 {
+    font-size: clamp(37px, 11.25vw, 62px);
+    line-height: 1.06;
+  }
+  .intro p:last-of-type {
+    max-width: 340px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .actions a {
+    padding: 12px clamp(10px, 3.1vw, 16px);
+    font-size: 14px;
+    gap: 6px;
+    min-height: 46px;
+  }
+  .actions svg {
+    width: 17px;
+  }
+}
+
+.lab {
+  text-align: center;
+  background: var(--off-white);
+}
+.lab p:first-child {
+  justify-content: center;
+}
+.lab h2 + p {
+  max-width: 590px;
+  margin: 20px auto 28px;
+  text-wrap: balance;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #d9decf;
+  border-radius: var(--radius);
+  max-width: 960px;
+  margin: clamp(40px, 5vw, 72px) auto 0;
+  background: #ffffff70;
+}
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  padding: clamp(20px, 3vw, 36px) 8px;
+  gap: 8px;
+}
+.facts > div + div {
+  border-left: 1px solid #d9decf;
+}
+.facts dt {
+  color: var(--muted);
+  line-height: 1.4;
+  font-size: clamp(13px, 1.2vw, 16px);
+}
+.facts dd {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 550;
+}

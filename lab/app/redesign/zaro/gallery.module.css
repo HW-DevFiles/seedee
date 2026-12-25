@@ -1,0 +1,43 @@
+.description {
+  max-width: 600px;
+  margin-block: 18px;
+}
+
+.index {
+  padding-bottom: var(--space);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 40px var(--gap);
+}
+.grid a {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--off-white);
+  border: 1px solid var(--hairline);
+}
+.grid img {
+  width: 100%;
+}
+.grid figcaption {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: baseline;
+  font-size: 15px;
+}
+.grid figcaption span:first-child {
+  font: 13px var(--font-mono);
+  color: var(--muted);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .grid img {
+    transition: transform 300ms;
+  }
+  .grid a:hover img {
+    transform: scale(1.01);
+  }
+}

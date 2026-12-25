@@ -1,93 +1,87 @@
-import Link from "next/link";
-import { Arrow } from "@/components/icons";
-import { Meadow } from "@/components/meadow";
-import { Work } from "@/components/work";
-import { Features } from "@/components/features";
-import { UseCases } from "@/components/use-cases";
-import { Questions, Contact } from "@/components/questions";
-import { RevealGroup, RevealItem } from "@/components/motion";
-import { SiteFooter, SiteHeader } from "@/components/site";
-import styles from "./home.module.css";
+"use client";
 
-function Hero() {
-  return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <RevealGroup className={styles.intro} trigger="mount">
-        <RevealItem as="p" className={styles.kicker}>
-          Independent software lab
-        </RevealItem>
-        <RevealItem as="h1" id="hero-title" className="display">
-          Small software. <span>Full of character.</span>
-        </RevealItem>
-        <RevealItem as="p" className="lead">
-          Seedee is a tiny lab making personal software for your Mac and iPhone.
-        </RevealItem>
-        <RevealItem as="div" className={styles.actions}>
-          <a className="button" href="#work">
-            Explore our work <Arrow direction="down" />
-          </a>
-          <Link className="button button-secondary" href="/minimii/">
-            Meet MiniMii <Arrow />
-          </Link>
-        </RevealItem>
-      </RevealGroup>
-      <Meadow />
-    </section>
-  );
-}
+import dynamic from "next/dynamic";
+import { VoxelStoryVideoCard } from "@/components/ui/voxel-story-video-card";
+import "./arcade.css";
+import "@/src/sections/navigation-ai-video/style.css";
+import "@/src/sections/customer-trust/style.css";
+import "@/src/sections/made-to-be-seen/style.css";
+import "@/src/sections/editable-on-brand-ai-video/style.css";
+import "@/src/sections/you-describe-arcade-builds/style.css";
+import "@/src/sections/arcade-wherever-you-work/style.css";
+import "@/src/sections/customer-testimonial/style.css";
+import "@/src/sections/signup-and-sales-call-to/style.css";
+import "@/src/sections/footer/style.css";
+
+const NavigationAiVideo = dynamic(
+  () => import("@/src/sections/navigation-ai-video/App.jsx"),
+  { ssr: false },
+);
+const CustomerTrust = dynamic(
+  () => import("@/src/sections/customer-trust/App.jsx"),
+  { ssr: false },
+);
+const MadeToBeSeen = dynamic(
+  () => import("@/src/sections/made-to-be-seen/App.jsx"),
+  { ssr: false },
+);
+const EditableOnBrandAiVideo = dynamic(
+  () => import("@/src/sections/editable-on-brand-ai-video/App.jsx"),
+  { ssr: false },
+);
+const YouDescribeArcadeBuilds = dynamic(
+  () => import("@/src/sections/you-describe-arcade-builds/App.jsx"),
+  { ssr: false },
+);
+const ArcadeWhereverYouWork = dynamic(
+  () => import("@/src/sections/arcade-wherever-you-work/App.jsx"),
+  { ssr: false },
+);
+const CustomerTestimonial = dynamic(
+  () => import("@/src/sections/customer-testimonial/App.jsx"),
+  { ssr: false },
+);
+const SignupAndSalesCallTo = dynamic(
+  () => import("@/src/sections/signup-and-sales-call-to/App.jsx"),
+  { ssr: false },
+);
+const Footer = dynamic(() => import("@/src/sections/footer/App.jsx"), {
+  ssr: false,
+});
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-      <main id="main">
-        <Hero />
-        <Work />
-        <Features />
-        <UseCases />
-        <Lab />
-        <Questions />
-        <Contact />
-      </main>
-      <SiteFooter />
-    </>
-  );
-}
-
-function Lab() {
-  return (
-    <section
-      id="lab"
-      className={`section ${styles.lab}`}
-      aria-labelledby="lab-title"
-    >
-      <div className="container">
-        <p className="eyebrow">The lab</p>
-        <h2 className="heading" id="lab-title">
-          Good ideas start small.
-        </h2>
-        <p className="lead">
-          We build on a Mac mini. We like useful tools, familiar faces and room
-          to make something your own.
-        </p>
-        <Link className="button" href="/minimii/">
-          Explore our first product <Arrow />
-        </Link>
-        <dl className={styles.facts}>
-          <div>
-            <dt>Independent lab</dt>
-            <dd>1</dd>
-          </div>
-          <div>
-            <dt>Projects in the works</dt>
-            <dd>2</dd>
-          </div>
-          <div>
-            <dt>MiniMii characters</dt>
-            <dd>2</dd>
-          </div>
-        </dl>
+      <div className="navigation-ai-video-root">
+        <NavigationAiVideo />
       </div>
-    </section>
+      <div className="customer-trust-root">
+        <CustomerTrust />
+      </div>
+      <div className="made-to-be-seen-root">
+        <MadeToBeSeen />
+      </div>
+      <div className="editable-on-brand-ai-video-root">
+        <EditableOnBrandAiVideo />
+      </div>
+      <div className="you-describe-arcade-builds-root">
+        <YouDescribeArcadeBuilds />
+      </div>
+      <div className="voxel-story-root">
+        <VoxelStoryVideoCard />
+      </div>
+      <div className="arcade-wherever-you-work-root">
+        <ArcadeWhereverYouWork />
+      </div>
+      <div className="customer-testimonial-root">
+        <CustomerTestimonial />
+      </div>
+      <div className="signup-and-sales-call-to-root">
+        <SignupAndSalesCallTo />
+      </div>
+      <div className="footer-root">
+        <Footer />
+      </div>
+    </>
   );
 }

@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-card: #ffffff;
+  --color-card-foreground: #000000;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #71717a;
+  --color-border: #e5e7eb;
+  --color-primary: #000000;
+  --color-primary-foreground: #ffffff;
+}
+
+/* Each captured section owns its stacking context so its negative z-index
+   layers stay above the wrapper background. */
+.navigation-ai-video-root,
+.customer-trust-root,
+.made-to-be-seen-root,
+.editable-on-brand-ai-video-root,
+.you-describe-arcade-builds-root,
+.arcade-wherever-you-work-root,
+.customer-testimonial-root,
+.signup-and-sales-call-to-root,
+.footer-root {
+  isolation: isolate;
+}
+.voxel-story-root {
+  isolation: isolate;
+  background: #ffffff;
+  padding: 40px 16px 96px;
+}
+
+/* Tailwind's preflight (layered) strips browser defaults the captured
+   sections were built against. Restore them unlayered, at zero specificity,
+   so each section's own unlayered rules still win. */
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    ol,
+    ul,
+    li,
+    figure,
+    blockquote,
+    dl,
+    dd,
+    pre
+  ) {
+  margin: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(ol) {
+  list-style: revert;
+  padding: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(ul) {
+  list-style: revert;
+  padding: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(h1) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(h2) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(h3) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(h4) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(h5) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(h6) {
+  font-size: revert;
+  font-weight: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(img, video) {
+  max-width: revert;
+  height: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(a) {
+  color: revert;
+  text-decoration: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(button) {
+  font: revert;
+  background: revert;
+}
+:where(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  )
+  :where(hr) {
+  border: revert;
+  height: revert;
+}
+
+/* Layout skip link (globals.css is not loaded on this route). */
+.skip-link {
+  position: fixed;
+  inset: 12px auto auto 16px;
+  padding: 12px 20px;
+  color: #fff;
+  background: #111;
+  border-radius: 12px;
+  font:
+    14px/1.4 Inter,
+    Arial,
+    sans-serif;
+  z-index: 100;
+  transform: translateY(-160%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}

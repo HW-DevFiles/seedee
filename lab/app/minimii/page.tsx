@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../globals.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/icons";

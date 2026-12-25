@@ -1,0 +1,150 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://assets.21st.dev/42nd/studio/f4b76d64cf76511cee686aba28bb9c65fb8b01fc5cad0fd36e1433e048dbba8c/assets/inter-display.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://assets.21st.dev/42nd/studio/f4b76d64cf76511cee686aba28bb9c65fb8b01fc5cad0fd36e1433e048dbba8c/assets/inter-variable.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@scope (.signup-and-sales-call-to-root) {
+  * {
+    box-sizing: border-box;
+  }
+  :scope {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: "Inter Variable", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .signup-cta {
+    padding: 80px 0;
+    height: 217.59375px;
+    background: #fff;
+  }
+  .cta-content {
+    max-width: 1436px;
+    padding: 0 46px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 {
+    font-family: "Inter Display", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 span {
+    color: #a2a2a2;
+  }
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 50%;
+  }
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 130px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    will-change: transform;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .button:hover {
+    background: #404040;
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .button:focus-visible {
+    box-shadow: 0 0 0 2px #0003;
+  }
+  .button.secondary {
+    background: #fff;
+    color: #000;
+    border: 1px solid #e7e7e7;
+  }
+  .button.secondary:hover {
+    background: #fafafa;
+  }
+  @media (max-width: 991px) {
+    .signup-cta {
+      padding: 28px 0;
+      height: auto;
+    }
+    .cta-content {
+      padding: 0 28px;
+    }
+  }
+  @media (max-width: 767px) {
+    .signup-cta {
+      padding: 20px 0;
+    }
+    .cta-content {
+      padding: 0 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .cta-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .button {
+      flex: 1;
+      width: 100%;
+      max-width: none;
+    }
+  }
+  :scope {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1 {
+    letter-spacing: -0.005em;
+  }
+  @media (max-width: 767px) {
+    .signup-cta {
+      padding-bottom: 28px;
+    }
+    .cta-content {
+      padding: 0 16px;
+    }
+    h1 {
+      font-size: 22px;
+    }
+    .button {
+      flex: 0 1 auto;
+    }
+  }
+  h1 {
+    line-height: 120%;
+  }
+}

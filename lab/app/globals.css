@@ -11,7 +11,8 @@
   --content: 1200px;
   --gutter: 24px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -570,5 +571,68 @@ img {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Zaro reference page */
+.zaro-index .section-head {
+  margin-bottom: 0;
+}
+
+.zaro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.zaro-item {
+  margin: 0;
+}
+
+.zaro-item a {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--off-white);
+  border: 1px solid var(--hairline);
+}
+
+.zaro-item a:hover img {
+  transform: scale(1.01);
+}
+
+.zaro-item img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.zaro-item figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.zaro-item figcaption .status {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .zaro-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zaro-item img {
+    transition: none;
+  }
+
+  .zaro-item a:hover img {
+    transform: none;
   }
 }

@@ -14,9 +14,21 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { number: "01", title: "Download", body: "Download MiniMii for your Mac when it launches." },
-  { number: "02", title: "Add plugins", body: "Choose the plugins that fit the way you work." },
-  { number: "03", title: "Connect", body: "Connect your tools to bring your MiniMii into your day." },
+  {
+    number: "01",
+    title: "Download",
+    body: "Download MiniMii for your Mac when it launches.",
+  },
+  {
+    number: "02",
+    title: "Add plugins",
+    body: "Choose the plugins that fit the way you work.",
+  },
+  {
+    number: "03",
+    title: "Connect",
+    body: "Connect your tools to bring your MiniMii into your day.",
+  },
 ];
 
 export default function MiniMii() {
@@ -41,8 +53,8 @@ export default function MiniMii() {
                 A familiar face for your desktop.
               </RevealItem>
               <RevealItem as="p" className="lead">
-                A small illustrated companion that lives alongside your work. Add plugins and
-                connect the tools you choose.
+                A small illustrated companion that lives alongside your work.
+                Add plugins and connect the tools you choose.
               </RevealItem>
               <RevealItem as="p" className="card-meta ui">
                 <span>macOS + iPhone</span>
@@ -70,14 +82,20 @@ export default function MiniMii() {
           </div>
         </section>
 
-        <section id="how-it-works" className="section" aria-labelledby="how-title">
+        <section
+          id="how-it-works"
+          className="section"
+          aria-labelledby="how-title"
+        >
           <div className="container">
             <div className="section-head">
               <p className="caption">01 / How it works</p>
               <h2 id="how-title" className="heading">
                 Make room for your MiniMii.
               </h2>
-              <p className="lead">The planned setup. MiniMii is still in development.</p>
+              <p className="lead">
+                The planned setup. MiniMii is still in development.
+              </p>
             </div>
 
             <RevealGroup as="ol" className="steps">
@@ -92,7 +110,9 @@ export default function MiniMii() {
 
             <div className="closing">
               <h2 className="heading">Still growing in the lab.</h2>
-              <p className="body">MiniMii is coming soon. A little company for the work ahead.</p>
+              <p className="body">
+                MiniMii is coming soon. A little company for the work ahead.
+              </p>
               <p className="status ui">Coming soon</p>
             </div>
           </div>

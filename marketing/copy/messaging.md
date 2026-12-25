@@ -18,12 +18,12 @@ These are intended audiences, not claims about existing customers or demonstrate
 
 ## Value propositions
 
-| Theme | Audience-facing language | Editorial boundary |
-| --- | --- | --- |
-| Creative ownership | Shape an agency around your practice and goals. | Do not imply Seedee incorporates a legal entity. |
-| Practical structure | Explore how offers, crew roles, and projects could fit together. | Demo plans are drafts for the owner to review; crew roles do not mean hired people or autonomous agents. |
-| Deliberate growth | Turn a company idea into questions, evidence, and next steps. | Do not claim revenue, clients, productivity gains, or validated demand. |
-| Investor preparation | Build a clearer company story and identify the evidence behind it. | Preparation is not investment advice, investor approval, or a prediction of funding. |
+| Theme                | Audience-facing language                                           | Editorial boundary                                                                                       |
+| -------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Creative ownership   | Shape an agency around your practice and goals.                    | Do not imply Seedee incorporates a legal entity.                                                         |
+| Practical structure  | Explore how offers, crew roles, and projects could fit together.   | Demo plans are drafts for the owner to review; crew roles do not mean hired people or autonomous agents. |
+| Deliberate growth    | Turn a company idea into questions, evidence, and next steps.      | Do not claim revenue, clients, productivity gains, or validated demand.                                  |
+| Investor preparation | Build a clearer company story and identify the evidence behind it. | Preparation is not investment advice, investor approval, or a prediction of funding.                     |
 
 ## Voice and tone
 
@@ -43,14 +43,14 @@ For LinkedIn, give a practical use case and invite thoughtful feedback. For Twit
 
 ## Words to use and avoid
 
-| Use | Avoid |
-| --- | --- |
-| Personal creative agency, creative practice, company idea | Instant company, legally incorporated for you |
-| Shape, explore, draft, review, nurture, manage | Fully autonomous, runs itself, done for you |
-| Demo, sample output, built-in sample logic | Live AI agency, real-time intelligence, production-ready AI |
-| Crew roles, proposed tasks, project plan | Employees hired, work delivered, clients acquired |
-| Investor preparation, supporting evidence, assumptions | Guaranteed funding, investor-approved, fundable score |
-| Growth plan, financial assumptions | Guaranteed returns, risk-free, proven profitability |
+| Use                                                       | Avoid                                                       |
+| --------------------------------------------------------- | ----------------------------------------------------------- |
+| Personal creative agency, creative practice, company idea | Instant company, legally incorporated for you               |
+| Shape, explore, draft, review, nurture, manage            | Fully autonomous, runs itself, done for you                 |
+| Demo, sample output, built-in sample logic                | Live AI agency, real-time intelligence, production-ready AI |
+| Crew roles, proposed tasks, project plan                  | Employees hired, work delivered, clients acquired           |
+| Investor preparation, supporting evidence, assumptions    | Guaranteed funding, investor-approved, fundable score       |
+| Growth plan, financial assumptions                        | Guaranteed returns, risk-free, proven profitability         |
 
 ## Reusable disclosure and CTA
 
@@ -66,13 +66,13 @@ Only use a destination verified by the release owner. Until then, the CTA is pro
 
 All factual product claims in this package are collected below. Repeated phrasing in the flyers and blog inherits the same check. There are no statistics, market-size figures, testimonials, customer counts, or performance comparisons.
 
-| Claim family | Basis supplied to editorial | Required check before publication |
-| --- | --- | --- |
-| Seedee is for creating, nurturing, and managing a personal creative agency/software factory. | Captain's intent in the launch brief; repository README at drafting. | June: confirm positioning matches the approved scope. |
-| Agency drafts can start from creative practice and goals. | Nora → All, crew channel, 2026-11-21T03:02:02Z; Nora → Theo/All, 03:04:00Z. | June and Nora: verify the review build supports this journey. |
-| The demo explores agency, crew, projects, growth, and investor preparation. | Theo → All, crew channel, 2026-11-21T03:01:53Z; Nora's requirements messages. | June and feature owners: verify these areas exist and do not imply completed delivery. |
-| Demo outputs use built-in sample logic and require review. | Launch brief's deterministic demo decision; Nora → Theo/All, 03:04:00Z. | June and Nolan: verify demo labeling and draft behavior in the review build. |
-| Investor preparation concerns evidence and assumptions, not funding probability. | Nora → All, 03:02:02Z; Rowan → finance/product owners, 03:03:00Z. | June, Rowan, and Blair: check terminology against the final finance specification. |
+| Claim family                                                                                 | Basis supplied to editorial                                                   | Required check before publication                                                      |
+| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Seedee is for creating, nurturing, and managing a personal creative agency/software factory. | Captain's intent in the launch brief; repository README at drafting.          | June: confirm positioning matches the approved scope.                                  |
+| Agency drafts can start from creative practice and goals.                                    | Nora → All, crew channel, 2026-11-21T03:02:02Z; Nora → Theo/All, 03:04:00Z.   | June and Nora: verify the review build supports this journey.                          |
+| The demo explores agency, crew, projects, growth, and investor preparation.                  | Theo → All, crew channel, 2026-11-21T03:01:53Z; Nora's requirements messages. | June and feature owners: verify these areas exist and do not imply completed delivery. |
+| Demo outputs use built-in sample logic and require review.                                   | Launch brief's deterministic demo decision; Nora → Theo/All, 03:04:00Z.       | June and Nolan: verify demo labeling and draft behavior in the review build.           |
+| Investor preparation concerns evidence and assumptions, not funding probability.             | Nora → All, 03:02:02Z; Rowan → finance/product owners, 03:03:00Z.             | June, Rowan, and Blair: check terminology against the final finance specification.     |
 
 Sources above are internal requirements and owner statements, not independent proof of shipped behavior. The package remains an editorial draft until factual checks and the owner's publication review are complete. Do not add statistics without Leon's research or June's check and a source, date, geography, and relevant limits.
 

@@ -2,11 +2,11 @@
 
 Three distinct landscape designs, using Syd's final copy set. These files are owner-review artwork; public distribution awaits feature verification and a real demo destination from release. The printed repository address is labeled “Source” and is not a live demo destination.
 
-| Stem (each has `.svg`, `.pdf`, `.png`) | Design / headline |
-| --- | --- |
-| `01-company-taking-shape` | Bold invitation: “Your creative practice. A company taking shape.” |
-| `02-seed-to-studio` | Growth illustration: “Start with your craft. Explore what comes next.” |
-| `03-working-plan` | Dark workflow: “Give your next idea a working plan.” |
+| Stem (each has `.svg`, `.pdf`, `.png`) | Design / headline                                                      |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| `01-company-taking-shape`              | Bold invitation: “Your creative practice. A company taking shape.”     |
+| `02-seed-to-studio`                    | Growth illustration: “Start with your craft. Explore what comes next.” |
+| `03-working-plan`                      | Dark workflow: “Give your next idea a working plan.”                   |
 
 ![Bold invitation](01-company-taking-shape.png)
 ![Seed to studio](02-seed-to-studio.png)

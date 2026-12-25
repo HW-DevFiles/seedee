@@ -22,7 +22,13 @@ export function SiteHeader({ children }: { children: ReactNode }) {
   );
 }
 
-export function SiteFooter({ heading, children }: { heading: string; children?: ReactNode }) {
+export function SiteFooter({
+  heading,
+  children,
+}: {
+  heading: string;
+  children?: ReactNode;
+}) {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -32,7 +38,7 @@ export function SiteFooter({ heading, children }: { heading: string; children?: 
           <Wordmark />
           <div className="footer-meta ui">
             <span>Contact details coming soon</span>
-            <span>seedee.dev · placeholder domain</span>
+            <span>seedee.ai</span>
             <span>© 2026 Seedee</span>
           </div>
         </div>

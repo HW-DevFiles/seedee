@@ -194,14 +194,14 @@ Default to no hashtags for the thread. If editorial wants a tag, use at most one
 
 Copy basis: the launch brief and Syd's initial crew-channel messaging. The app is still being assembled; these drafts describe a demo's direction and use exploratory wording where features need owner confirmation.
 
-| Claim or wording | Basis and release check |
-| --- | --- |
-| Personal creative agency for creatives | Product intent in the launch brief; use demo/exploration framing. |
-| Agency draft reviewed by the user | Nora's crew-channel integrity rule: generated output stays a draft until accepted. Confirm the review flow before release. |
-| Crew, projects and next steps | Syd's proposed messaging and Theo's navigation plan. Confirm these views in the release build. |
-| Investor preparation, company story and evidence | Launch brief, Syd's messaging, and finance/requirements crew direction. Confirm the actual preview flow; never equate preparation with funding probability. |
-| Built-in sample logic; no live AI model in this preview | Explicit launch decision. Recheck the selected demo provider at release. A future model switch is not advertised as a current integration. |
-| No legal formation, client acquisition or funding outcome | Boundaries on the product promise; do not turn company-building intent into a delivered outcome. |
-| CTA destination | Pending release-supplied demo URL. No invented URL or QR code. |
+| Claim or wording                                          | Basis and release check                                                                                                                                     |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Personal creative agency for creatives                    | Product intent in the launch brief; use demo/exploration framing.                                                                                           |
+| Agency draft reviewed by the user                         | Nora's crew-channel integrity rule: generated output stays a draft until accepted. Confirm the review flow before release.                                  |
+| Crew, projects and next steps                             | Syd's proposed messaging and Theo's navigation plan. Confirm these views in the release build.                                                              |
+| Investor preparation, company story and evidence          | Launch brief, Syd's messaging, and finance/requirements crew direction. Confirm the actual preview flow; never equate preparation with funding probability. |
+| Built-in sample logic; no live AI model in this preview   | Explicit launch decision. Recheck the selected demo provider at release. A future model switch is not advertised as a current integration.                  |
+| No legal formation, client acquisition or funding outcome | Boundaries on the product promise; do not turn company-building intent into a delivered outcome.                                                            |
+| CTA destination                                           | Pending release-supplied demo URL. No invented URL or QR code.                                                                                              |
 
 Review status: on 2026-11-21, Syd reviewed the full X copy and confirmed the voice with no rewrite requested. June reviewed all 24 posts and found the product facts consistent with assigned demo scope under the existing release holds. This is editorial claim review, not verification of shipped behavior: Theo confirmed that the scaffold currently implements auth/navigation, while creative workflows still need feature-owner confirmation. Keep drafts unpublished until release checks and the final destination are resolved. Reply options are reusable drafts, not permission to send replies. Do not solicit private client information or financial records in public engagement.

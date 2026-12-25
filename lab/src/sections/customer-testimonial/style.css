@@ -1,0 +1,381 @@
+@font-face {
+  font-family: Inter Display;
+  src: url("https://assets.21st.dev/42nd/studio/2020694c956093731b5e6ab5d70f83249f0acdea4ed2a10336814a573a4d4c36/assets/display.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("https://assets.21st.dev/42nd/studio/2020694c956093731b5e6ab5d70f83249f0acdea4ed2a10336814a573a4d4c36/assets/inter.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: url("https://assets.21st.dev/42nd/studio/2020694c956093731b5e6ab5d70f83249f0acdea4ed2a10336814a573a4d4c36/assets/mono.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@keyframes customer-testimonial-word {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@keyframes customer-testimonial-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes customer-testimonial-idle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  33% {
+    translate: 3px -4px;
+  }
+  66% {
+    translate: -2px 2px;
+  }
+}
+@keyframes customer-testimonial-tap {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.85);
+  }
+}
+@keyframes customer-testimonial-light {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes customer-testimonial-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@scope (.customer-testimonial-root) {
+  * {
+    box-sizing: border-box;
+  }
+  :scope {
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: Inter, Arial, sans-serif;
+  }
+  button {
+    font: inherit;
+  }
+  .testimonial-app {
+    min-height: 860px;
+    padding: 180px 48px 120px;
+  }
+  .testimonial-section {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    padding: 80px 16px;
+  }
+  .spotlight-inner {
+    display: grid;
+    grid-template-columns: 480px minmax(0, 560px);
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    width: min(1124px, 100%);
+    margin-inline: auto;
+  }
+  .spotlight-visual {
+    position: relative;
+    height: 400px;
+    overflow: clip;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 20%,
+      #000 80%,
+      transparent
+    );
+  }
+  .spotlight-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.08s;
+    will-change: transform;
+  }
+  .spotlight-clip,
+  .spotlight-ghost {
+    position: absolute;
+    height: 18%;
+    border-radius: 14px;
+    background: #f4f4f4;
+  }
+  .spotlight-ghost {
+    animation: customer-testimonial-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1)
+      both;
+    animation-delay: var(--enter-delay);
+  }
+  .spotlight-clip {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding-inline: 14px;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .spotlight-clip:not(.selected):hover {
+    transform: translateY(-3px);
+  }
+  .spotlight-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, #fcff5d, #d0ff6c, #9df89c, #91e0fb);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .selected .spotlight-glow {
+    opacity: 1;
+    animation: customer-testimonial-light 0.45s 0.55s both;
+  }
+  .gradient-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    display: block;
+  }
+  .spotlight-label {
+    position: relative;
+    color: #000;
+    font:
+      600 11px/1.4 Geist,
+      monospace;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.42;
+    transition: opacity 0.15s;
+  }
+  .spotlight-clip:hover .spotlight-label {
+    opacity: 0.75;
+  }
+  .selected .spotlight-label {
+    opacity: 1 !important;
+  }
+  .spotlight-playhead {
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 2px;
+    height: calc(100% + 12px);
+    border-radius: 2px;
+    background: #000;
+    animation: customer-testimonial-appear 0.2s 0.65s both;
+  }
+  .spotlight-playhead:before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 10px;
+    height: 8px;
+    border-radius: 3px;
+    background: #000;
+  }
+  .spotlight-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 28px;
+    pointer-events: none;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cursor-rise {
+    display: block;
+    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cursor-idle {
+    display: block;
+    animation: customer-testimonial-idle 4s ease-in-out infinite;
+  }
+  .cursor-idle.paused {
+    animation-play-state: paused;
+  }
+  .spotlight-cursor img {
+    display: block;
+    width: 100%;
+    rotate: -30deg;
+    filter: drop-shadow(0 2px 2px #1118270f) drop-shadow(0 8px 8px #1118270a);
+    animation: customer-testimonial-tap 0.32s 0.55s;
+  }
+  .spotlight-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .spotlight-mark {
+    height: 44px;
+  }
+  .spotlight-mark svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+  }
+  .spotlight-stage {
+    display: grid;
+    margin-top: 24px;
+    touch-action: pan-y;
+  }
+  .spotlight-quote {
+    grid-area: 1/1;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      filter 0.2s;
+    filter: blur(6px);
+  }
+  .spotlight-quote.visible {
+    visibility: visible;
+    opacity: 1;
+    filter: none;
+    z-index: 1;
+  }
+  .spotlight-quote blockquote {
+    margin: 0;
+    padding: 0;
+    font:
+      400 36px/40px "Inter Display",
+      Arial,
+      sans-serif;
+    text-wrap: pretty;
+    letter-spacing: -0.02em;
+  }
+  .spotlight-quote blockquote span {
+    display: inline-block;
+    white-space: pre;
+  }
+  .spotlight-quote.visible blockquote span {
+    animation: customer-testimonial-word 0.6s cubic-bezier(0.22, 1, 0.36, 1)
+      both;
+    animation-delay: var(--delay);
+  }
+  .spotlight-by {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+  }
+  .visible .spotlight-by {
+    animation: customer-testimonial-word 0.6s 0.45s both;
+  }
+  .spotlight-name {
+    font-weight: 500;
+  }
+  .spotlight-role {
+    color: #717171;
+  }
+  .spotlight-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .spotlight-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #000;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+  .spotlight-controls button:hover {
+    opacity: 0.7;
+  }
+  .spotlight-controls button:active {
+    transform: scale(0.97);
+  }
+  .spotlight-controls button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+  }
+  @media (max-width: 1100px) {
+    .testimonial-app {
+      padding: 80px 24px;
+    }
+    .spotlight-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      width: min(600px, 100%);
+    }
+    .spotlight-visual {
+      height: 300px;
+    }
+    .spotlight-quote blockquote {
+      font-size: 28px;
+      line-height: 31px;
+    }
+  }
+  @media (max-width: 639px) {
+    .testimonial-app {
+      padding: 0 8px;
+    }
+    .spotlight-visual {
+      height: 240px;
+    }
+    .spotlight-cursor {
+      width: 22px;
+    }
+    .spotlight-mark {
+      height: 32px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

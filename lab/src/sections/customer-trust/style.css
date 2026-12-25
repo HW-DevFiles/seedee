@@ -1,0 +1,118 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://assets.21st.dev/42nd/studio/06bbdc79e76ca219c37e4565432198d3bfadb6f5f26601a83b05da1918b65ad5/assets/interdisplay-regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@keyframes customer-trust-logoSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@scope (.customer-trust-root) {
+  * {
+    box-sizing: border-box;
+  }
+  :scope,
+  :scope,
+  :scope {
+    margin: 0;
+    min-height: 100%;
+    width: 100%;
+  }
+  :scope {
+    background: #fff;
+    color: #000;
+    font-family: "Inter Display", Arial, sans-serif;
+  }
+  .customer-trust {
+    padding-top: 120px;
+    padding-bottom: 156px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .trust-content {
+    width: 100%;
+    max-width: 1436px;
+    padding: 0 46px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  h3 {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -1%;
+  }
+  h3 span {
+    display: block;
+  }
+  .logos-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 20%,
+      #000 80%,
+      transparent 100%
+    );
+  }
+  .all-logos {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0.5;
+    will-change: transform;
+    animation: customer-trust-logoSlide 40s linear infinite;
+  }
+  .all-logos img {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    padding: 0 32px;
+  }
+  .logos-wrapper:hover > .all-logos {
+    animation-play-state: paused;
+  }
+  @media (max-width: 991px) {
+    .trust-content {
+      padding: 0 28px;
+    }
+  }
+  @media (max-width: 767px) {
+    .customer-trust {
+      padding-top: 60px;
+      padding-bottom: 64px;
+    }
+    h3 {
+      font-size: 26px;
+    }
+    .all-logos img {
+      max-height: 18px;
+      padding: 0 16px;
+    }
+  }
+  @media (max-width: 479px) {
+    .trust-content {
+      padding: 0 16px;
+    }
+    h3 span {
+      display: inline;
+    }
+  }
+}

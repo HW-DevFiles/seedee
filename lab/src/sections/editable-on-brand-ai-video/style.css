@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://assets.21st.dev/42nd/studio/c51c1568647ae116e591fe73706c927cfe0d7f567e6af5f936c708f8b9384fcd/assets/inter.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@scope (.editable-on-brand-ai-video-root) {
+  * {
+    box-sizing: border-box;
+  }
+  :scope {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: "Inter Display", Arial, sans-serif;
+  }
+  .statement-section {
+    cursor: default;
+    position: relative;
+    width: calc(100% - 16px);
+    margin: 0 8px;
+    padding: 90px 0;
+    background: #fff;
+    border-radius: 20px;
+  }
+  .arc-statement {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    width: 100%;
+  }
+  .arc-block {
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 43.2px;
+    letter-spacing: -0.02em;
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .arc-block-a {
+    transform: translateX(-1.865em);
+  }
+  .arc-block-b {
+    transform: translateX(2.079em);
+  }
+  .arc-line {
+    display: block;
+    white-space: nowrap;
+  }
+  .arc-indent {
+    padding-left: 0.475em;
+  }
+  .arc-half-indent {
+    padding-left: 0.2375em;
+  }
+  .word {
+    display: inline-block;
+  }
+  .arc-icon {
+    display: inline-block;
+    position: relative;
+    top: 0.08em;
+    vertical-align: top;
+    cursor: pointer;
+    touch-action: manipulation;
+    outline-offset: 4px;
+    margin-left: -0.06em;
+    margin-right: -0.1em;
+    user-select: none;
+  }
+  .arc-logo {
+    width: 0.958em;
+    height: 0.958em;
+    margin-top: 0.07em;
+    border-radius: 0.24em;
+    background: #000;
+    isolation: isolate;
+  }
+  .arc-logo > img {
+    display: block;
+    width: 65%;
+    height: auto;
+    margin: 20.75% 0 0 17.5%;
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    visibility: hidden;
+  }
+  .face svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .face-gradient {
+    background: #fcff5d
+      url("https://assets.21st.dev/42nd/studio/c51c1568647ae116e591fe73706c927cfe0d7f567e6af5f936c708f8b9384fcd/assets/texture.webp")
+      center/cover;
+  }
+  .face-white {
+    background: #fff;
+    box-shadow: inset 0 0 0 0.024em rgb(17 24 39/0.12);
+  }
+  .arc-logo[data-face="1"] .face-gradient,
+  .arc-logo[data-face="2"] .face-white {
+    visibility: visible;
+  }
+  .arc-logo[data-face="1"],
+  .arc-logo[data-face="2"] {
+    background: transparent;
+  }
+  .arc-ring {
+    width: 1em;
+    height: 1em;
+    margin-top: 0.05em;
+    object-fit: contain;
+  }
+  .arc-cursor {
+    width: 0.944em;
+    height: 1.104em;
+    object-fit: contain;
+  }
+  .arc-swatches {
+    display: inline-flex;
+    margin-top: 0.1em;
+    margin-right: 0.1425em;
+    top: 0.14em;
+  }
+  .arc-swatch {
+    position: relative;
+    display: block;
+    width: 0.875em;
+    height: 0.875em;
+    border: 0.072em solid #fff;
+    border-radius: 0.384em;
+    box-shadow: 0 0 0 0.024em rgb(17 24 39/0.12);
+    background: #000;
+  }
+  .arc-swatch + .arc-swatch {
+    margin-left: -0.285em;
+  }
+  .arc-swatch:nth-child(2) {
+    background: #fff;
+  }
+  .arc-swatch:nth-child(3) {
+    background: url("https://assets.21st.dev/42nd/studio/c51c1568647ae116e591fe73706c927cfe0d7f567e6af5f936c708f8b9384fcd/assets/chip.webp")
+      center/cover;
+  }
+  @media (max-width: 1100px) {
+    .arc-block-a,
+    .arc-block-b {
+      transform: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .statement-section {
+      padding: 72px 16px;
+    }
+    .arc-statement {
+      gap: 48px;
+    }
+    .arc-block {
+      font-size: clamp(25px, 5vw, 36px);
+      line-height: 1.2;
+      width: auto;
+      margin: 0;
+    }
+    .arc-line {
+      display: inline;
+      white-space: normal;
+    }
+    .arc-indent,
+    .arc-half-indent {
+      padding-left: 0;
+    }
+  }
+}

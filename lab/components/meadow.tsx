@@ -70,14 +70,14 @@ export function Meadow() {
         <div className={styles.figure}>
           <Image
             src={cyrus}
-            alt="Cyrus, a curly-haired MiniMii character"
+            alt="Cyrus, a curly-haired MiniMii character in an espresso striped knit sweater"
             priority
           />
         </div>
         <div className={styles.figure}>
           <Image
             src={mags}
-            alt="Mags, a waving MiniMii character with glasses"
+            alt="Mags, a waving MiniMii character with glasses and a varsity knit cardigan"
             priority
           />
         </div>

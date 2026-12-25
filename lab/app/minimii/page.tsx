@@ -56,12 +56,12 @@ function CharacterWindow() {
           {
             name: "Cyrus",
             image: cyrus,
-            alt: "MiniMii with short curls and a green dress",
+            alt: "MiniMii Cyrus with short curls in an espresso striped knit sweater",
           },
           {
             name: "Mags",
             image: mags,
-            alt: "MiniMii waving, with glasses and long dark hair",
+            alt: "MiniMii Mags waving, with glasses, long dark hair and a varsity knit cardigan",
           },
         ].map(({ name, image, alt }) => (
           <figure className={styles.character} key={name}>

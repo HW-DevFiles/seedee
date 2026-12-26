@@ -66,28 +66,30 @@ export default function MiniMii() {
                 The planned setup. MiniMii is still in development.
               </p>
             </div>
-            <HowItWorksBeam />
-            <RevealGroup as="ol" className={styles.steps}>
-              {steps.map((step, index) => (
-                <RevealItem as="li" key={step.title} className={styles.step}>
-                  <div className={styles.stepTop} aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      {step.icon}
-                    </svg>
-                    <span>0{index + 1}</span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </RevealItem>
-              ))}
-            </RevealGroup>
+            <div className={styles.howRow}>
+              <HowItWorksBeam />
+              <RevealGroup as="ol" className={styles.steps}>
+                {steps.map((step, index) => (
+                  <RevealItem as="li" key={step.title} className={styles.step}>
+                    <div className={styles.stepTop} aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {step.icon}
+                      </svg>
+                      <span>0{index + 1}</span>
+                    </div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </RevealItem>
+                ))}
+              </RevealGroup>
+            </div>
           </div>
         </section>
 

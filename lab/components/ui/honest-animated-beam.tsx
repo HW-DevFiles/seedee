@@ -108,7 +108,16 @@ export function AnimatedBeam({
     observer.observe(from);
     observer.observe(to);
     return () => observer.disconnect();
-  }, [containerRef, fromRef, toRef, curvature, startXOffset, startYOffset, endXOffset, endYOffset]);
+  }, [
+    containerRef,
+    fromRef,
+    toRef,
+    curvature,
+    startXOffset,
+    startYOffset,
+    endXOffset,
+    endYOffset,
+  ]);
 
   if (!geometry) return null;
 
@@ -145,7 +154,10 @@ export function AnimatedBeam({
         width={geometry.width}
         height={geometry.height}
         viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-        className={cn("pointer-events-none absolute top-0 left-0 overflow-visible", className)}
+        className={cn(
+          "pointer-events-none absolute top-0 left-0 overflow-visible",
+          className,
+        )}
       >
         <path
           d={geometry.d}

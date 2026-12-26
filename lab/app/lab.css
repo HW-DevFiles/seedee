@@ -1,0 +1,181 @@
+html {
+  scroll-padding-top: 96px;
+}
+
+.lab-page {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--deep);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.lab-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 760px;
+  padding: 48px 24px 220px;
+  text-align: center;
+}
+
+.lab-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lab-hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+.lab-hero h1 span {
+  display: block;
+}
+
+.lab-hero .lead {
+  margin: 20px auto 0;
+  max-width: 560px;
+  color: var(--deep);
+}
+
+.lab-meadow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lab-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: linear-gradient(transparent, #000 160px);
+}
+
+.lab-hills {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100%, 1500px);
+  aspect-ratio: 3;
+  transform: translateX(-50%);
+  background: url("/meadow-hills.webp") center / 100% 100%;
+}
+
+.lab-mii {
+  position: absolute;
+  bottom: 8px;
+  height: clamp(140px, 22vh, 210px);
+  width: auto;
+  filter: drop-shadow(0 12px 16px rgba(38, 60, 30, 0.16));
+}
+
+.lab-mii img {
+  height: 100%;
+  width: auto;
+}
+
+.lab-mii-left {
+  left: max(16px, calc(50% - 520px));
+}
+
+.lab-mii-right {
+  right: max(16px, calc(50% - 520px));
+}
+
+.lab-section {
+  padding: clamp(64px, 8vw, 112px) 0;
+}
+
+.lab-wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.lab-kicker {
+  color: var(--hunter);
+  font-size: 14px;
+  font-weight: 550;
+  margin-bottom: 12px;
+}
+
+.lab-section h2 {
+  font-size: clamp(32px, 4.5vw, 52px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+.lab-prose {
+  max-width: 680px;
+}
+
+.lab-prose p + p {
+  margin-top: 16px;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lab-card {
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background: var(--surface);
+  padding: 24px;
+}
+
+.lab-note {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--hunter);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+@media (max-width: 700px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-hero {
+    min-height: 680px;
+    padding: 28px 16px 150px;
+  }
+  .lab-mii {
+    height: 104px;
+  }
+  .lab-wrap {
+    width: min(1120px, calc(100% - 32px));
+  }
+}
+
+[data-theme="dark"] .lab-meadow {
+  background: linear-gradient(var(--night-page) 30%, #41594f 72%, #57786a);
+}
+
+[data-theme="dark"] .lab-hills {
+  background-image:
+    url("/meadow-hills.webp"),
+    linear-gradient(to top, #c3cfc6, #9dada2 207px, #465049 518px);
+  background-blend-mode: multiply;
+  mask: url("/meadow-hills.webp") center / 100% 100%;
+}

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArcadeFooter } from "@/components/arcade-footer";
-import { ArcadeHeader } from "@/components/arcade-header";
+import { InteractiveDemo } from "@/components/interactive-demo";
+import { PermissionsExplorer } from "@/components/permissions-explorer";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { RevealGroup, RevealItem } from "@/components/motion";
-import "@/src/sections/navigation-ai-video/style.css";
-import "@/src/sections/footer/style.css";
-import "../arcade-dark.css";
+import "../globals.css";
+import "../lab.css";
 import "./minimii-arcade.css";
 import { MinimiiHero } from "./hero";
 import { HowItWorksBeam } from "./how-it-works-beam";
@@ -49,9 +50,10 @@ const steps = [
 export default function MiniMii() {
   return (
     <div className={styles.page}>
-      <ArcadeHeader />
+      <SiteHeader />
       <main id="main">
         <MinimiiHero />
+        <InteractiveDemo />
 
         <section
           id="how-it-works"
@@ -93,6 +95,15 @@ export default function MiniMii() {
           </div>
         </section>
 
+        <section className="lab-section" aria-labelledby="permissions-title">
+          <div className="lab-wrap">
+            <h2 id="permissions-title" className="visually-hidden">
+              Planned permissions
+            </h2>
+            <PermissionsExplorer />
+          </div>
+        </section>
+
         <section className={styles.closing} aria-labelledby="closing-title">
           <div className={`${styles.wrap} ${styles.closingRow}`}>
             <div>
@@ -101,13 +112,13 @@ export default function MiniMii() {
                 MiniMii is coming soon. A little company for the work ahead.
               </p>
             </div>
-            <Link href="/#work" className={styles.cta}>
+            <Link href="/#built" className={styles.cta}>
               Back to all work
             </Link>
           </div>
         </section>
       </main>
-      <ArcadeFooter />
+      <SiteFooter />
     </div>
   );
 }

@@ -4,9 +4,17 @@ import { themeScript } from "@/lib/theme";
 import "./theme.css";
 
 export const metadata: Metadata = {
-  title: "Seedee — Independent software lab",
+  metadataBase: new URL("https://seedee.ai"),
+  title: "Seedee — Independent AI lab",
   description:
-    "Seedee is a lab for small, personal software. Thoughtfully made, from first idea to everyday use.",
+    "Seedee is an independent AI lab building thoughtful tools for everyday life.",
+  openGraph: {
+    title: "Seedee — Independent AI lab",
+    description:
+      "Seedee is an independent AI lab building thoughtful tools for everyday life.",
+    siteName: "Seedee",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {

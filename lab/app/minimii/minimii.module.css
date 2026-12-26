@@ -14,11 +14,11 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: 740px;
+  min-height: 860px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 36px 24px 0;
+  padding: 36px 24px 240px;
 }
 
 .meadow {
@@ -202,6 +202,98 @@
 .cta:focus-visible {
   outline: 2px solid #000;
   outline-offset: 3px;
+}
+
+.waitlistWrap {
+  width: min(100%, 440px);
+}
+
+.waitlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.waitlistTitle {
+  margin: 8px 0 0;
+  font-family: "Inter Display", Arial, sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.waitlistLead {
+  margin: 0;
+  color: #333;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.waitlistForm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.waitlistLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.waitlistInput {
+  box-sizing: border-box;
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d8d8d8;
+  border-radius: 16px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 14px;
+}
+
+.waitlistInput:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.waitlistButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.waitlistButton:hover {
+  background: #404040;
+}
+
+.waitlistButton:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+.waitlistStatus {
+  min-height: 20px;
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .setup {
@@ -412,8 +504,8 @@
 
 @media (max-width: 991px) {
   .hero {
-    height: 780px;
-    padding: 28px 24px 0;
+    min-height: 900px;
+    padding: 28px 24px 200px;
   }
   .headline {
     font-size: 44px;
@@ -458,8 +550,23 @@
 
 @media (max-width: 600px) {
   .hero {
-    height: 740px;
-    padding: 20px 16px 0;
+    min-height: 860px;
+    padding: 20px 16px 160px;
+  }
+
+  .waitlistForm {
+    flex-direction: column;
+  }
+
+  .waitlistInput {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    height: 44px;
+  }
+
+  .waitlistButton {
+    width: 100%;
   }
   .headline {
     font-size: 34px;
@@ -520,14 +627,40 @@
 :global([data-theme="dark"]) .kicker,
 :global([data-theme="dark"]) .step p,
 :global([data-theme="dark"]) .mii figcaption {
-  color: var(--night-muted);
+  color: #f0f4ee;
 }
 
 :global([data-theme="dark"]) .hero .byline,
 :global([data-theme="dark"]) .hero .availability,
 :global([data-theme="dark"]) .hero .made,
-:global([data-theme="dark"]) .hero .lead {
+:global([data-theme="dark"]) .hero .lead,
+:global([data-theme="dark"]) .waitlistLead,
+:global([data-theme="dark"]) .waitlistStatus {
   color: #d5ddd6;
+}
+
+:global([data-theme="dark"]) .waitlistTitle {
+  color: var(--night-text);
+}
+
+:global([data-theme="dark"]) .waitlistInput {
+  background: var(--night-surface);
+  border-color: var(--night-line);
+  color: var(--night-text);
+}
+
+:global([data-theme="dark"]) .waitlistInput:focus-visible,
+:global([data-theme="dark"]) .waitlistButton:focus-visible {
+  outline-color: var(--night-accent);
+}
+
+:global([data-theme="dark"]) .waitlistButton {
+  background: var(--night-text);
+  color: var(--night-page);
+}
+
+:global([data-theme="dark"]) .waitlistButton:hover {
+  background: #cfd6cd;
 }
 
 :global([data-theme="dark"]) .status,

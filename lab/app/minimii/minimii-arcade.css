@@ -47,6 +47,24 @@ body {
   transform: none;
 }
 
+/* Animated Beam uses these utilities. Skip Tailwind preflight so the
+   MiniMii page styles stay intact. */
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.top-0 {
+  top: 0;
+}
+.left-0 {
+  left: 0;
+}
+.overflow-visible {
+  overflow: visible;
+}
+
 .navigation-ai-video-root,
 .footer-root {
   isolation: isolate;

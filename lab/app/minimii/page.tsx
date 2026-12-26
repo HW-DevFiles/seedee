@@ -8,6 +8,7 @@ import "@/src/sections/footer/style.css";
 import "../arcade-dark.css";
 import "./minimii-arcade.css";
 import { MinimiiHero } from "./hero";
+import { HowItWorksBeam } from "./how-it-works-beam";
 import styles from "./minimii.module.css";
 
 export const metadata: Metadata = {
@@ -65,6 +66,7 @@ export default function MiniMii() {
                 The planned setup. MiniMii is still in development.
               </p>
             </div>
+            <HowItWorksBeam />
             <RevealGroup as="ol" className={styles.steps}>
               {steps.map((step, index) => (
                 <RevealItem as="li" key={step.title} className={styles.step}>

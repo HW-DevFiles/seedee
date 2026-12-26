@@ -1,4 +1,5 @@
 import "../../globals.css";
+import "../../lab.css";
 import Image from "next/image";
 import { SiteFooter, SiteHeader } from "@/components/site";
 import styles from "./gallery.module.css";

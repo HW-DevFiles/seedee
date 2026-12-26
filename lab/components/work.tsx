@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import icon from "@/assets/minimii-icon.png";
-import { Arrow, Sprout } from "./icons";
+import { Arrow, LogoMark } from "./icons";
 import { HoverLift, RevealGroup, RevealItem } from "./motion";
 import styles from "./work.module.css";
 
@@ -37,7 +37,7 @@ function ProjectArt({ product }: { product: "MiniMii" | "Seedee" }) {
         <Image src={icon} alt="" className={styles.appIcon} />
       ) : (
         <div className={styles.appIcon}>
-          <Sprout />
+          <LogoMark />
         </div>
       )}
     </div>

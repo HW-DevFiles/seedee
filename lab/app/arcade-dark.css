@@ -93,9 +93,6 @@
 [data-theme="dark"] .navigation-ai-video-root .seedee-mark {
   color: var(--night-text);
 }
-[data-theme="dark"] .navigation-ai-video-root .seedee-mark svg {
-  color: var(--night-accent);
-}
 [data-theme="dark"]
   .navigation-ai-video-root
   :is(nav > a, .nav-shell > button):hover,
@@ -116,8 +113,8 @@
 }
 /* The dusk gradient sits behind the shader, which fades in towards the
    horizon and stays dim behind the text so passing glows keep it readable.
-   The hills are tinted by the same gradient, measured from the bottom of the
-   740px hero, and masked to their own outline so the sky stays clear. */
+   The hills dim towards the top to match, and are masked to their own outline
+   so the sky stays clear. */
 [data-theme="dark"] .navigation-ai-video-root .meadow-art {
   background: linear-gradient(var(--night-page) 30%, #41594f 72%, #57786a);
 }
@@ -127,7 +124,7 @@
 [data-theme="dark"] .navigation-ai-video-root .meadow-hills {
   background-image:
     url("/meadow-hills.webp"),
-    linear-gradient(to top, #57786a, #41594f 207px, var(--night-page) 518px);
+    linear-gradient(to top, #c3cfc6, #9dada2 207px, #465049 518px);
   background-blend-mode: multiply;
   mask: url("/meadow-hills.webp") center / 100% 100%;
 }
@@ -183,8 +180,8 @@
 [data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo[data-face="0"] {
   background: var(--night-text);
 }
-[data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo > img {
-  filter: invert(1);
+[data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo > svg {
+  color: var(--night-page);
 }
 [data-theme="dark"] .editable-on-brand-ai-video-root .arc-swatch {
   border-color: var(--night-page);
@@ -240,15 +237,8 @@
 [data-theme="dark"] .customer-testimonial-root .spotlight-cursor img {
   filter: invert(1) drop-shadow(0 1px 2px #000000b3);
 }
-[data-theme="dark"] .customer-testimonial-root .spotlight-mark path {
-  fill: #59645c;
-}
-[data-theme="dark"]
-  .customer-testimonial-root
-  .spotlight-mark
-  path[fill="none"] {
-  fill: none;
-  stroke: #59645c;
+[data-theme="dark"] .customer-testimonial-root .spotlight-mark svg {
+  color: #59645c;
 }
 [data-theme="dark"] .customer-testimonial-root .spotlight-controls button {
   border-color: var(--night-line);

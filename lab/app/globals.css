@@ -279,9 +279,8 @@ svg {
   color: var(--deep);
 }
 .wordmark svg {
-  width: 1.01em;
+  width: 1.2em;
   height: 1em;
-  color: var(--hunter);
 }
 .site-header {
   position: relative;
@@ -401,6 +400,9 @@ svg {
   }
 }
 @media (max-width: 359px) {
+  .site-header .wordmark {
+    font-size: 25px;
+  }
   .header-actions {
     gap: 0;
   }
@@ -428,9 +430,6 @@ svg {
   font-size: clamp(44px, 5vw, 72px);
   color: white;
   gap: 0.19em;
-}
-.footer-brand svg {
-  color: #cde4ad;
 }
 .footer-brand p {
   margin-top: 14px;

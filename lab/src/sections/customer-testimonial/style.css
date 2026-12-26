@@ -252,8 +252,9 @@
   }
   .spotlight-mark svg {
     display: block;
-    width: 32px;
+    width: 38px;
     height: 32px;
+    color: #d4d4d4;
   }
   .spotlight-stage {
     display: grid;

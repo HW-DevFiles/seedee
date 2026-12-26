@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Arrow, Sprout } from "./icons";
+import { Arrow, LogoMark } from "./icons";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -13,7 +13,7 @@ const navigation = [
 export function Wordmark() {
   return (
     <Link href="/" className="wordmark" aria-label="Seedee home">
-      <Sprout />
+      <LogoMark />
       seedee
     </Link>
   );

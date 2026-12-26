@@ -6,6 +6,7 @@ import { RevealGroup, RevealItem } from "@/components/motion";
 import cyrus from "@/assets/cyrus.png";
 import mags from "@/assets/mags.png";
 import icon from "@/assets/minimii-icon.png";
+import { WaitlistForm } from "./waitlist";
 import styles from "./minimii.module.css";
 
 export function MinimiiHero() {
@@ -51,6 +52,9 @@ export function MinimiiHero() {
         <RevealItem as="p" className={styles.availability}>
           <span className={styles.status}>Coming soon</span>
           <span>macOS + iPhone</span>
+        </RevealItem>
+        <RevealItem as="div" className={styles.waitlistWrap}>
+          <WaitlistForm />
         </RevealItem>
         <RevealItem as="a" href="#how-it-works" className={styles.cta}>
           See how it will work

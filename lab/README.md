@@ -45,5 +45,6 @@ npm run check      # lint, typecheck and build together
 - The global styles in `app/globals.css` define the palette, native system fonts, spacing, buttons and shared navigation. CSS modules hold page and section styles.
 - Dark mode follows the system setting until a visitor picks a theme with the header toggle. `lib/theme.ts` sets `data-theme` on `<html>` before first paint, `app/theme.css` holds the dark palette, and `app/arcade-dark.css` restyles the home page sections so the captures in `src/sections` stay verbatim.
 - The mobile menu, project comparison, use cases and FAQ use native disclosure controls. Reduced motion keeps content visible at first paint and disables hover movement and smooth scrolling.
+- The home hero's sky is a WebGL shader, `components/mesh-drift.tsx`, adapted from [RED LIGTHS by @leogarcez004](https://21st.dev/community/shaders/red-ligths-9cfec2ec-9ce5-42e4-ae92-06798480a545). It pauses when hidden or off screen and holds still under reduced motion.
 - [Local artwork](assets/README.md) includes two illustrated backgrounds alongside the original characters and app icon.
 - MiniMii is coming soon and the Seedee app is in the lab. Until a public contact address is available, the contact section in `components/questions.tsx` directs readers to the FAQ.

@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { VoxelStoryVideoCard } from "@/components/ui/voxel-story-video-card";
 import "./arcade.css";
 import "@/src/sections/navigation-ai-video/style.css";
 import "@/src/sections/customer-trust/style.css";
@@ -67,9 +66,6 @@ export default function Home() {
       </div>
       <div className="you-describe-arcade-builds-root">
         <YouDescribeArcadeBuilds />
-      </div>
-      <div className="voxel-story-root">
-        <VoxelStoryVideoCard />
       </div>
       <div className="arcade-wherever-you-work-root">
         <ArcadeWhereverYouWork />

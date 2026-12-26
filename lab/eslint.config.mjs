@@ -7,10 +7,7 @@ const config = [
   { ignores: [".next/**", "out/**", "next-env.d.ts"] },
   {
     // Captured third-party section source: keep the capture verbatim.
-    files: [
-      "src/sections/**/*.{js,jsx}",
-      "components/ui/voxel-story-video-card.tsx",
-    ],
+    files: ["src/sections/**/*.{js,jsx}"],
     rules: {
       "react-hooks/immutability": "off",
       "react-hooks/exhaustive-deps": "off",

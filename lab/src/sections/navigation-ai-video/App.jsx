@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Gradient from "./Gradient";
 import Logo from "./Logo";
+import { MeshDrift } from "@/components/mesh-drift";
 import { ThemeToggle } from "@/components/theme-toggle";
 const auth = "/minimii/";
 const products = [
@@ -230,7 +231,8 @@ export default function App() {
         onPointerLeave={leave}
       >
         <div className="meadow-art" aria-hidden="true">
-          <img className="meadow-hills" src="/meadow.webp" alt="" />
+          <MeshDrift className="meadow-sky" />
+          <div className="meadow-hills" />
           <img className="mii mii-left" src="/cyrus.png" alt="" />
           <img className="mii mii-right" src="/mags.png" alt="" />
         </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Bot,
   Calendar,
   Database,
   FileText,
@@ -9,8 +8,10 @@ import {
   MessageSquare,
   User,
 } from "lucide-react";
+import Image from "next/image";
 import { forwardRef, useRef, type ReactNode } from "react";
 import { AnimatedBeam } from "@/components/ui/honest-animated-beam";
+import icon from "@/assets/minimii-icon.png";
 import styles from "./minimii.module.css";
 
 const Node = forwardRef<
@@ -44,7 +45,7 @@ export function HowItWorksBeam() {
       ref={containerRef}
       className={styles.beamStage}
       role="img"
-      aria-label="Docs, mail, chat, calendar, and database connect through an assistant to you."
+      aria-label="Docs, mail, chat, calendar, and database connect through MiniMii to you."
     >
       <div className={styles.beamSources}>
         <Node ref={docsRef} label="Docs">
@@ -63,8 +64,8 @@ export function HowItWorksBeam() {
           <Database aria-hidden="true" />
         </Node>
       </div>
-      <Node ref={hubRef} label="Assistant" className={styles.beamHub}>
-        <Bot aria-hidden="true" />
+      <Node ref={hubRef} label="MiniMii" className={styles.beamHub}>
+        <Image src={icon} alt="" width={56} height={56} />
       </Node>
       <Node ref={userRef} label="You">
         <User aria-hidden="true" />

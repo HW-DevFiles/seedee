@@ -286,11 +286,15 @@
 .beamHub {
   width: 56px;
   height: 56px;
+  overflow: hidden;
+  padding: 0;
 }
 
-.beamHub svg {
-  width: 24px;
-  height: 24px;
+.beamHub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .steps {

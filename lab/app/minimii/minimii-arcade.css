@@ -1,0 +1,62 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("https://assets.21st.dev/42nd/studio/f4b76d64cf76511cee686aba28bb9c65fb8b01fc5cad0fd36e1433e048dbba8c/assets/inter-display.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Variable";
+  src: url("https://assets.21st.dev/42nd/studio/f4b76d64cf76511cee686aba28bb9c65fb8b01fc5cad0fd36e1433e048dbba8c/assets/inter-variable.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Inter Variable", Inter, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: fixed;
+  inset: 12px auto auto 16px;
+  padding: 12px 20px;
+  color: #fff;
+  background: #111;
+  border-radius: 12px;
+  font:
+    14px/1.4 Inter,
+    Arial,
+    sans-serif;
+  z-index: 100;
+  transform: translateY(-160%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.navigation-ai-video-root,
+.footer-root {
+  isolation: isolate;
+}
+
+[data-theme="dark"] body {
+  background: var(--night-page);
+  color: var(--night-text);
+}
+[data-theme="dark"] .skip-link {
+  color: var(--night-page);
+  background: var(--night-text);
+}

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import "../globals.css";
-import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/icons";
+import { ArcadeFooter } from "@/components/arcade-footer";
+import { ArcadeHeader } from "@/components/arcade-header";
 import { RevealGroup, RevealItem } from "@/components/motion";
-import { SiteFooter, SiteHeader } from "@/components/site";
-import cyrus from "@/assets/cyrus.png";
-import mags from "@/assets/mags.png";
-import icon from "@/assets/minimii-icon.png";
+import "@/src/sections/navigation-ai-video/style.css";
+import "@/src/sections/footer/style.css";
+import "../arcade-dark.css";
+import "./minimii-arcade.css";
+import { MinimiiHero } from "./hero";
 import styles from "./minimii.module.css";
 
 export const metadata: Metadata = {
@@ -45,104 +45,23 @@ const steps = [
   },
 ];
 
-function CharacterWindow() {
-  return (
-    <div className={styles.window}>
-      <div className={styles.toolbar}>
-        <span />
-        Made in the Seedee lab.
-      </div>
-      <div className={styles.stage}>
-        {[
-          {
-            name: "Cyrus",
-            image: cyrus,
-            alt: "MiniMii Cyrus with short curls in an espresso striped knit sweater",
-          },
-          {
-            name: "Mags",
-            image: mags,
-            alt: "MiniMii Mags waving, with glasses, long dark hair and a varsity knit cardigan",
-          },
-        ].map(({ name, image, alt }) => (
-          <figure className={styles.character} key={name}>
-            <Image
-              src={image}
-              alt={alt}
-              sizes="(min-width: 900px) 220px, (min-width: 640px) 210px, 36vw"
-              priority
-            />
-            <figcaption>{name}</figcaption>
-          </figure>
-        ))}
-        <svg
-          className={styles.wave}
-          viewBox="0 0 36 42"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M3 14 9 2m4 19 16-13m-9 24 13-2"
-            stroke="currentColor"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 export default function MiniMii() {
   return (
-    <>
-      <SiteHeader />
+    <div className={styles.page}>
+      <ArcadeHeader />
       <main id="main">
-        <section className={styles.hero} aria-labelledby="product-title">
-          <div className={`container ${styles.grid}`}>
-            <RevealGroup trigger="mount" className={styles.intro}>
-              <RevealItem as="div" className={styles.product}>
-                <Image src={icon} alt="" width={56} height={56} priority />
-                <div>
-                  <p className={styles.name}>MiniMii</p>
-                  <p className={styles.byline}>A Seedee product</p>
-                </div>
-              </RevealItem>
-              <RevealItem
-                as="h1"
-                id="product-title"
-                className={`display ${styles.headline}`}
-              >
-                A familiar face <span>for your desktop.</span>
-              </RevealItem>
-              <RevealItem as="p" className="lead">
-                A small illustrated companion that lives alongside your work.
-                Add plugins and connect the tools you choose.
-              </RevealItem>
-              <RevealItem as="p" className={styles.availability}>
-                <span className="status">Coming soon</span>
-                <span>macOS + iPhone</span>
-              </RevealItem>
-              <RevealItem as="a" href="#how-it-works" className="button">
-                See how it will work <Arrow direction="down" />
-              </RevealItem>
-            </RevealGroup>
-            <CharacterWindow />
-          </div>
-        </section>
+        <MinimiiHero />
 
         <section
           id="how-it-works"
-          className={`section ${styles.setup}`}
+          className={styles.setup}
           aria-labelledby="how-title"
         >
-          <div className="container">
+          <div className={styles.wrap}>
             <div className={styles.heading}>
-              <p className="eyebrow">How it works</p>
-              <h2 id="how-title" className="heading">
-                Make room for your MiniMii.
-              </h2>
-              <p className="lead">
+              <p className={styles.kicker}>How it works</p>
+              <h2 id="how-title">Make room for your MiniMii.</h2>
+              <p className={styles.lead}>
                 The planned setup. MiniMii is still in development.
               </p>
             </div>
@@ -160,33 +79,31 @@ export default function MiniMii() {
                     >
                       {step.icon}
                     </svg>
-                    <span className="eyebrow">0{index + 1}</span>
+                    <span>0{index + 1}</span>
                   </div>
-                  <h3 className="title">{step.title}</h3>
-                  <p className="body">{step.body}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
                 </RevealItem>
               ))}
             </RevealGroup>
           </div>
         </section>
 
-        <section className="section" aria-labelledby="closing-title">
-          <div className={`container ${styles.closing}`}>
+        <section className={styles.closing} aria-labelledby="closing-title">
+          <div className={`${styles.wrap} ${styles.closingRow}`}>
             <div>
-              <h2 id="closing-title" className="heading">
-                Still growing in the lab.
-              </h2>
-              <p className="lead">
+              <h2 id="closing-title">Still growing in the lab.</h2>
+              <p className={styles.lead}>
                 MiniMii is coming soon. A little company for the work ahead.
               </p>
             </div>
-            <Link href="/#work" className="button">
-              <Arrow direction="left" /> Back to all work
+            <Link href="/#work" className={styles.cta}>
+              Back to all work
             </Link>
           </div>
         </section>
       </main>
-      <SiteFooter />
-    </>
+      <ArcadeFooter />
+    </div>
   );
 }

@@ -13,7 +13,7 @@
   flex-direction: column;
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  background: var(--white);
+  background: var(--surface);
 }
 .art {
   display: grid;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Arrow, Sprout } from "./icons";
 import { MobileMenu } from "./mobile-menu";
+import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
   { label: "Our work", href: "/#work" },
@@ -31,9 +32,12 @@ export function SiteHeader() {
       <nav className="site-nav" aria-label="Primary">
         {links}
       </nav>
-      <Link className="button contact-link" href="/#contact">
-        Contact <Arrow direction="down" />
-      </Link>
+      <div className="header-actions">
+        <ThemeToggle />
+        <Link className="button contact-link" href="/#contact">
+          Contact <Arrow direction="down" />
+        </Link>
+      </div>
       <MobileMenu>{links}</MobileMenu>
     </header>
   );

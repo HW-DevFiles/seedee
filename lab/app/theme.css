@@ -1,0 +1,53 @@
+/* Loaded on every route. lib/theme.ts sets data-theme on <html>. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --night-page: #111412;
+  --night-surface: #1a1f1b;
+  --night-raised: #262d28;
+  --night-line: #343c36;
+  --night-text: #f0f4ee;
+  --night-muted: #a5afa7;
+  --night-accent: #a5cf9f;
+  background: var(--night-page);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background: #0000000f;
+}
+[data-theme="dark"] .theme-toggle:hover {
+  background: #ffffff1a;
+}
+:root:not([data-theme="dark"]) .theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+/* Home header, whose own styles are a verbatim capture. */
+.navigation-ai-video-root header .theme-toggle {
+  margin-right: 8px;
+}
+@media (max-width: 991px) {
+  .navigation-ai-video-root header .theme-toggle {
+    position: relative;
+    margin: 0 -8px 0 8px;
+  }
+  .navigation-ai-video-root .mobile-expanded .theme-toggle {
+    top: -4px;
+  }
+}

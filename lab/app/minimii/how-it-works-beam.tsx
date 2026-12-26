@@ -1,10 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import { Download, Link2, Puzzle, User } from "lucide-react";
+import {
+  Bot,
+  Calendar,
+  Database,
+  FileText,
+  Mail,
+  MessageSquare,
+  User,
+} from "lucide-react";
 import { forwardRef, useRef, type ReactNode } from "react";
 import { AnimatedBeam } from "@/components/ui/honest-animated-beam";
-import icon from "@/assets/minimii-icon.png";
 import styles from "./minimii.module.css";
 
 const Node = forwardRef<
@@ -25,54 +31,56 @@ const Node = forwardRef<
 
 export function HowItWorksBeam() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const downloadRef = useRef<HTMLDivElement>(null);
-  const pluginsRef = useRef<HTMLDivElement>(null);
-  const toolsRef = useRef<HTMLDivElement>(null);
+  const docsRef = useRef<HTMLDivElement>(null);
+  const mailRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
+  const calendarRef = useRef<HTMLDivElement>(null);
+  const dataRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLDivElement>(null);
-  const dayRef = useRef<HTMLDivElement>(null);
+  const userRef = useRef<HTMLDivElement>(null);
 
   return (
     <div
       ref={containerRef}
       className={styles.beamStage}
       role="img"
-      aria-label="Download, plugins, and tools connect through MiniMii into your day."
+      aria-label="Docs, mail, chat, calendar, and database connect through an assistant to you."
     >
       <div className={styles.beamSources}>
-        <Node ref={downloadRef} label="Download">
-          <Download aria-hidden="true" />
-          <span>Download</span>
+        <Node ref={docsRef} label="Docs">
+          <FileText aria-hidden="true" />
         </Node>
-        <Node ref={pluginsRef} label="Plugins">
-          <Puzzle aria-hidden="true" />
-          <span>Plugins</span>
+        <Node ref={mailRef} label="Mail">
+          <Mail aria-hidden="true" />
         </Node>
-        <Node ref={toolsRef} label="Tools">
-          <Link2 aria-hidden="true" />
-          <span>Tools</span>
+        <Node ref={chatRef} label="Chat">
+          <MessageSquare aria-hidden="true" />
+        </Node>
+        <Node ref={calendarRef} label="Calendar">
+          <Calendar aria-hidden="true" />
+        </Node>
+        <Node ref={dataRef} label="Database">
+          <Database aria-hidden="true" />
         </Node>
       </div>
-      <Node ref={hubRef} label="MiniMii" className={styles.beamHub}>
-        <Image src={icon} alt="" width={36} height={36} />
-        <span>MiniMii</span>
+      <Node ref={hubRef} label="Assistant" className={styles.beamHub}>
+        <Bot aria-hidden="true" />
       </Node>
-      <Node ref={dayRef} label="Your day" className={styles.beamDay}>
+      <Node ref={userRef} label="You">
         <User aria-hidden="true" />
-        <span>Your day</span>
       </Node>
 
       <AnimatedBeam
         containerRef={containerRef}
-        fromRef={downloadRef}
+        fromRef={docsRef}
         toRef={hubRef}
-        curvature={0}
         pathColor="var(--beam-path)"
         gradientStartColor="var(--beam-pulse)"
         gradientStopColor="var(--beam-fade)"
       />
       <AnimatedBeam
         containerRef={containerRef}
-        fromRef={pluginsRef}
+        fromRef={mailRef}
         toRef={hubRef}
         delay={0.6}
         pathColor="var(--beam-path)"
@@ -81,7 +89,7 @@ export function HowItWorksBeam() {
       />
       <AnimatedBeam
         containerRef={containerRef}
-        fromRef={toolsRef}
+        fromRef={chatRef}
         toRef={hubRef}
         delay={1.2}
         pathColor="var(--beam-path)"
@@ -90,10 +98,27 @@ export function HowItWorksBeam() {
       />
       <AnimatedBeam
         containerRef={containerRef}
+        fromRef={calendarRef}
+        toRef={hubRef}
+        delay={1.8}
+        pathColor="var(--beam-path)"
+        gradientStartColor="var(--beam-pulse)"
+        gradientStopColor="var(--beam-fade)"
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
+        fromRef={dataRef}
+        toRef={hubRef}
+        delay={2.4}
+        pathColor="var(--beam-path)"
+        gradientStartColor="var(--beam-pulse)"
+        gradientStopColor="var(--beam-fade)"
+      />
+      <AnimatedBeam
+        containerRef={containerRef}
         fromRef={hubRef}
-        toRef={dayRef}
+        toRef={userRef}
         duration={3}
-        delay={0.4}
         pathColor="var(--beam-path)"
         gradientStartColor="var(--beam-pulse)"
         gradientStopColor="var(--beam-fade)"

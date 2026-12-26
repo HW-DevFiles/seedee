@@ -93,9 +93,6 @@
 [data-theme="dark"] .navigation-ai-video-root .seedee-mark {
   color: var(--night-text);
 }
-[data-theme="dark"] .navigation-ai-video-root .seedee-mark svg {
-  color: var(--night-accent);
-}
 [data-theme="dark"]
   .navigation-ai-video-root
   :is(nav > a, .nav-shell > button):hover,
@@ -183,8 +180,8 @@
 [data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo[data-face="0"] {
   background: var(--night-text);
 }
-[data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo > img {
-  filter: invert(1);
+[data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo > svg {
+  color: var(--night-page);
 }
 [data-theme="dark"] .editable-on-brand-ai-video-root .arc-swatch {
   border-color: var(--night-page);

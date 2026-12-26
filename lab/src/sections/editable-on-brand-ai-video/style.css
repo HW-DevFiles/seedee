@@ -79,11 +79,12 @@
     background: #000;
     isolation: isolate;
   }
-  .arc-logo > img {
+  .arc-logo > svg {
     display: block;
-    width: 65%;
-    height: auto;
-    margin: 20.75% 0 0 17.5%;
+    width: 72%;
+    height: 100%;
+    margin: 0 auto;
+    color: #fff;
   }
   .face {
     position: absolute;
@@ -93,8 +94,10 @@
   }
   .face svg {
     display: block;
-    width: 100%;
+    width: 72%;
     height: 100%;
+    margin: 0 auto;
+    color: #000;
   }
   .face-gradient {
     background: #fcff5d

@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import { animate } from "motion";
+import { LogoMark } from "@/components/icons";
 
 const spring = (duration, bounce) => ({
   type: "spring",
@@ -9,10 +10,6 @@ const spring = (duration, bounce) => ({
 });
 const tiltSpring = spring(0.3, 0.15),
   flipSpring = spring(0.8, 0.25);
-const mark =
-  "M26.8401 9.95801L39.6001 35.0693L35.1838 38.0224C32.5865 35.4611 28.4333 33.4587 24.8416 33.3402C24.8416 30.5876 27.1089 27.791 30.2899 26.6951V26.1767C27.6678 25.3335 25.2595 22.9083 24.3316 20.2755H23.6687C22.7407 22.9083 20.3325 25.3335 17.7103 26.1767V26.6951C20.8914 27.791 23.1587 30.5876 23.1587 33.3402C19.567 33.4587 15.4138 35.4611 12.8165 38.0224L8.40015 35.0693L21.1602 9.95801H26.8401Z";
-const gradientMark =
-  "M27.0744 10.1328L39.1587 34.5944L34.7412 37.4768C31.7674 35.2006 28.237 33.1602 24.4932 32.989C24.4932 29.9862 27.6286 26.6461 30.9927 26.1973C27.4647 25.561 24.3667 22.418 23.9191 19.1265C23.3131 22.4098 20.126 25.6674 16.8529 26.1918C20.4513 26.9792 23.1316 29.9862 23.1316 32.941C19.6303 33.0565 15.5818 35.0084 13.0499 37.5051L8.74487 34.6266L21.1834 10.148L27.0744 10.1328ZM21.1487 18.0918H26.5942V20.2016H21.1487V18.0918ZM32.3423 23.8418V29.2872H29.9221V23.8418H32.3423ZM17.8208 23.541V28.9865H15.4006V23.541H17.8208Z";
 function Icon({ kind }) {
   const ref = useRef();
   useEffect(() => {
@@ -171,19 +168,12 @@ function Icon({ kind }) {
     );
   return (
     <span {...props} data-face="0">
-      <img
-        src="https://assets.21st.dev/42nd/studio/c51c1568647ae116e591fe73706c927cfe0d7f567e6af5f936c708f8b9384fcd/assets/logo.svg"
-        alt=""
-      />
+      <LogoMark />
       <span className="face face-gradient">
-        <svg viewBox="0 0 48 48">
-          <path d={gradientMark} />
-        </svg>
+        <LogoMark />
       </span>
       <span className="face face-white">
-        <svg viewBox="0 0 48 48">
-          <path d={mark} />
-        </svg>
+        <LogoMark />
       </span>
     </span>
   );

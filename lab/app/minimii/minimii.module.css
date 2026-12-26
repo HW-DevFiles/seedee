@@ -240,6 +240,74 @@
   margin: 16px auto 0;
 }
 
+.beamStage {
+  --beam-path: #000;
+  --beam-pulse: #000;
+  --beam-fade: #00000026;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 280px;
+  margin: 40px 0 0;
+  padding: 36px 40px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fafafa;
+}
+
+.beamSources {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 1;
+}
+
+.beamNode {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid #e7e7e7;
+  border-radius: 16px;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 1px 2px #0000000d;
+}
+
+.beamNode svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.beamNode span {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.beamHub {
+  min-width: 132px;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 20px;
+}
+
+.beamHub img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.beamDay {
+  min-width: 112px;
+}
+
 .steps {
   display: grid;
   gap: 16px;
@@ -370,6 +438,15 @@
   .closing h2 {
     font-size: 28px;
   }
+  .beamStage {
+    flex-direction: column;
+    min-height: 460px;
+    padding: 28px 20px;
+  }
+  .beamSources {
+    width: auto;
+    align-items: center;
+  }
 }
 
 @media (max-width: 600px) {
@@ -462,8 +539,21 @@
   outline-color: var(--night-accent);
 }
 
-:global([data-theme="dark"]) .step {
+:global([data-theme="dark"]) .step,
+:global([data-theme="dark"]) .beamStage {
   background: var(--night-surface);
+}
+
+:global([data-theme="dark"]) .beamStage {
+  --beam-path: var(--night-text);
+  --beam-pulse: var(--night-text);
+  --beam-fade: #f0f4ee26;
+}
+
+:global([data-theme="dark"]) .beamNode {
+  background: var(--night-raised);
+  border-color: var(--night-line);
+  color: var(--night-text);
 }
 
 :global([data-theme="dark"]) .setup,

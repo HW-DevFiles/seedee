@@ -240,6 +240,10 @@
   margin: 16px auto 0;
 }
 
+.howRow {
+  margin: 40px 0 0;
+}
+
 .beamStage {
   --beam-path: #000;
   --beam-pulse: #000;
@@ -250,7 +254,7 @@
   justify-content: space-between;
   width: min(100%, 512px);
   min-height: 288px;
-  margin: 40px auto 0;
+  margin: 0 auto;
   padding: 0 24px;
   overflow: visible;
   background: transparent;
@@ -371,6 +375,25 @@
 @media (min-width: 740px) {
   .steps {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .howRow {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .howRow .beamStage {
+    width: min(100%, 512px);
+    margin: 0 auto;
+  }
+
+  .howRow .steps {
+    grid-template-columns: 1fr;
+    margin: 0;
   }
 }
 

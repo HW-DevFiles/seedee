@@ -52,6 +52,11 @@ body {
   isolation: isolate;
 }
 
+.navigation-ai-video-root {
+  position: relative;
+  z-index: 20;
+}
+
 [data-theme="dark"] body {
   background: var(--night-page);
   color: var(--night-text);

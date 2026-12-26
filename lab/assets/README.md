@@ -4,7 +4,7 @@ The built-in image generator produced both backgrounds. The site uses local WebP
 
 ## Meadow
 
-`meadow.webp` is the original painting. The home hero uses `public/meadow-hills.webp`, the same painting with its sky cut out, so the animated sky in `components/mesh-drift.tsx` shows behind the hills.
+`meadow.webp` is the original painting. The home hero uses `public/meadow-hills.webp`, the same painting with its sky cut out, so the animated sky in `components/mesh-drift.tsx` shows behind the hills. The cutout is also recoloured to darker greens: `#177245` for the hills and bushes, `#556B2F` for the sunlit hills, `#008000` for the field and `#414833` in the trees and leaves.
 
 <details>
 <summary>Generation prompt</summary>

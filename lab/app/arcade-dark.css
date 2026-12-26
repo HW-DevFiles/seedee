@@ -116,8 +116,8 @@
 }
 /* The dusk gradient sits behind the shader, which fades in towards the
    horizon and stays dim behind the text so passing glows keep it readable.
-   The hills are tinted by the same gradient, measured from the bottom of the
-   740px hero, and masked to their own outline so the sky stays clear. */
+   The hills dim towards the top to match, and are masked to their own outline
+   so the sky stays clear. */
 [data-theme="dark"] .navigation-ai-video-root .meadow-art {
   background: linear-gradient(var(--night-page) 30%, #41594f 72%, #57786a);
 }
@@ -127,7 +127,7 @@
 [data-theme="dark"] .navigation-ai-video-root .meadow-hills {
   background-image:
     url("/meadow-hills.webp"),
-    linear-gradient(to top, #57786a, #41594f 207px, var(--night-page) 518px);
+    linear-gradient(to top, #c3cfc6, #9dada2 207px, #465049 518px);
   background-blend-mode: multiply;
   mask: url("/meadow-hills.webp") center / 100% 100%;
 }

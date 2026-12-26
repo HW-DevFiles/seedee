@@ -58,7 +58,6 @@
 }
 
 /* Secondary text */
-[data-theme="dark"] .navigation-ai-video-root .subline,
 [data-theme="dark"] .navigation-ai-video-root .dropdown small,
 [data-theme="dark"] .navigation-ai-video-root nav > a,
 [data-theme="dark"] .navigation-ai-video-root .nav-shell > button,
@@ -112,13 +111,24 @@
 [data-theme="dark"] .navigation-ai-video-root .plus:hover {
   background: var(--night-raised);
 }
-/* The painting's white sky takes on the colour behind it, which turns the
-   meadow to dusk and leaves the characters in front fully lit. */
+[data-theme="dark"] .navigation-ai-video-root .subline {
+  color: var(--night-text);
+}
+/* The dusk gradient sits behind the shader, which fades in towards the
+   horizon. The hills are tinted by the same gradient, measured from the bottom
+   of the 740px hero, and masked to their own outline so the sky stays clear. */
 [data-theme="dark"] .navigation-ai-video-root .meadow-art {
   background: linear-gradient(var(--night-page) 30%, #41594f 72%, #57786a);
 }
+[data-theme="dark"] .navigation-ai-video-root .meadow-sky {
+  mask-image: linear-gradient(transparent, #0006 38%, #000c 72%);
+}
 [data-theme="dark"] .navigation-ai-video-root .meadow-hills {
-  mix-blend-mode: multiply;
+  background-image:
+    url("/meadow-hills.webp"),
+    linear-gradient(to top, #57786a, #41594f 207px, var(--night-page) 518px);
+  background-blend-mode: multiply;
+  mask: url("/meadow-hills.webp") center / 100% 100%;
 }
 [data-theme="dark"] .navigation-ai-video-root .prompt {
   background: var(--night-surface);

@@ -4,7 +4,7 @@ The built-in image generator produced both backgrounds. The site uses local WebP
 
 ## Meadow
 
-`meadow.webp` sits behind the two characters in the home hero. The layout adds their names, shadows and the butterfly.
+`meadow.webp` is the original painting. The home hero uses `public/meadow-hills.webp`, the same painting with its sky cut out, so the animated sky in `components/mesh-drift.tsx` shows behind the hills.
 
 <details>
 <summary>Generation prompt</summary>

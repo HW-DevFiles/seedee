@@ -116,6 +116,9 @@
   .arc-logo[data-face="2"] {
     background: transparent;
   }
+  .arc-logo[data-flipped="true"] svg {
+    transform: scaleX(-1);
+  }
   .arc-ring {
     width: 1em;
     height: 1em;

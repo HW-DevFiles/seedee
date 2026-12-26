@@ -86,18 +86,22 @@ function Icon({ kind }) {
     if (kind === "logo") {
       const target = s.turn;
       let raf;
+      // Odd half-turns show the tile from behind, so CSS mirrors the logo back.
+      const show = (turns) => {
+        el.dataset.face = ((turns % 3) + 3) % 3;
+        el.dataset.flipped = turns % 2 !== 0;
+      };
       const watch = () => {
         const angle = Number(
           /rotateY\((-?[\d.]+)deg\)/.exec(el.style.transform)?.[1] || 0,
         );
-        const face = ((Math.round(angle / 180) % 3) + 3) % 3;
-        el.dataset.face = face;
+        show(Math.round(angle / 180));
         raf = requestAnimationFrame(watch);
       };
       watch();
       rest(flipSpring).then(() => {
         cancelAnimationFrame(raf);
-        el.dataset.face = target % 3;
+        show(target);
       });
     } else rest(kind === "ring" ? spring(0.7, 0.2) : flipSpring);
   };

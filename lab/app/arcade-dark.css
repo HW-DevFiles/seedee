@@ -237,15 +237,8 @@
 [data-theme="dark"] .customer-testimonial-root .spotlight-cursor img {
   filter: invert(1) drop-shadow(0 1px 2px #000000b3);
 }
-[data-theme="dark"] .customer-testimonial-root .spotlight-mark path {
-  fill: #59645c;
-}
-[data-theme="dark"]
-  .customer-testimonial-root
-  .spotlight-mark
-  path[fill="none"] {
-  fill: none;
-  stroke: #59645c;
+[data-theme="dark"] .customer-testimonial-root .spotlight-mark svg {
+  color: #59645c;
 }
 [data-theme="dark"] .customer-testimonial-root .spotlight-controls button {
   border-color: var(--night-line);

@@ -400,6 +400,9 @@ svg {
   }
 }
 @media (max-width: 359px) {
+  .site-header .wordmark {
+    font-size: 25px;
+  }
   .header-actions {
     gap: 0;
   }

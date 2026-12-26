@@ -1,18 +1,4 @@
 @import "tailwindcss";
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-@theme inline {
-  --color-background: var(--night-page, #ffffff);
-  --color-foreground: var(--night-text, #000000);
-  --color-card: var(--night-surface, #ffffff);
-  --color-card-foreground: var(--night-text, #000000);
-  --color-muted: var(--night-raised, #f4f4f5);
-  --color-muted-foreground: var(--night-muted, #71717a);
-  --color-border: var(--night-line, #e5e7eb);
-  --color-primary: var(--night-text, #000000);
-  --color-primary-foreground: var(--night-page, #ffffff);
-}
-
 /* Each captured section owns its stacking context so its negative z-index
    layers stay above the wrapper background. */
 .navigation-ai-video-root,
@@ -25,11 +11,6 @@
 .signup-and-sales-call-to-root,
 .footer-root {
   isolation: isolate;
-}
-.voxel-story-root {
-  isolation: isolate;
-  background: #ffffff;
-  padding: 40px 16px 96px;
 }
 
 /* Tailwind's preflight (layered) strips browser defaults the captured

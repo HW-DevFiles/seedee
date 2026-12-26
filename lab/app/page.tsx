@@ -12,6 +12,7 @@ import "@/src/sections/arcade-wherever-you-work/style.css";
 import "@/src/sections/customer-testimonial/style.css";
 import "@/src/sections/signup-and-sales-call-to/style.css";
 import "@/src/sections/footer/style.css";
+import "./arcade-dark.css";
 
 const NavigationAiVideo = dynamic(
   () => import("@/src/sections/navigation-ai-video/App.jsx"),

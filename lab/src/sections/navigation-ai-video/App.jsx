@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Gradient from "./Gradient";
 import Logo from "./Logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 const auth = "/minimii/";
 const products = [
   ["MiniMii", "A little company for your desktop", "/minimii/"],
@@ -213,6 +214,7 @@ export default function App() {
             </a>
           </div>
         </nav>
+        <ThemeToggle />
         <div className="account">
           <a href="/">Seedee</a>
           <a className="black" href={auth}>

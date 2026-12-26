@@ -1,0 +1,269 @@
+/* Dark theme for the home page. The section captures in src/sections stay
+   verbatim, so their dark colours live here. The [data-theme] prefix outranks
+   every rule inside their @scope blocks. */
+
+[data-theme="dark"]
+  :is(
+    .navigation-ai-video-root,
+    .customer-trust-root,
+    .made-to-be-seen-root,
+    .editable-on-brand-ai-video-root,
+    .you-describe-arcade-builds-root,
+    .voxel-story-root,
+    .arcade-wherever-you-work-root,
+    .customer-testimonial-root,
+    .signup-and-sales-call-to-root,
+    .footer-root
+  ) {
+  background: var(--night-page);
+  color: var(--night-text);
+}
+
+/* Primary buttons */
+[data-theme="dark"] .navigation-ai-video-root .send,
+[data-theme="dark"] .made-to-be-seen-root .btn,
+[data-theme="dark"] .you-describe-arcade-builds-root .cta,
+[data-theme="dark"] .arcade-wherever-you-work-root .button,
+[data-theme="dark"] .signup-and-sales-call-to-root .button {
+  background: var(--night-text);
+  color: var(--night-page);
+}
+[data-theme="dark"] .navigation-ai-video-root .black {
+  background: var(--night-text) !important;
+  color: var(--night-page) !important;
+}
+[data-theme="dark"] .navigation-ai-video-root .send path {
+  stroke: var(--night-page);
+}
+[data-theme="dark"] .made-to-be-seen-root .btn:hover,
+[data-theme="dark"] .you-describe-arcade-builds-root .cta:hover,
+[data-theme="dark"] .arcade-wherever-you-work-root .button:hover,
+[data-theme="dark"] .signup-and-sales-call-to-root .button:hover {
+  background: #cfd6cd;
+}
+[data-theme="dark"] .arcade-wherever-you-work-root .button:focus-visible,
+[data-theme="dark"] .signup-and-sales-call-to-root .button:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--night-page),
+    0 0 0 4px var(--night-accent);
+}
+[data-theme="dark"] .you-describe-arcade-builds-root .cta:focus-visible,
+[data-theme="dark"] .you-describe-arcade-builds-root .entry:focus-visible,
+[data-theme="dark"] .navigation-ai-video-root :is(a, button):focus-visible,
+[data-theme="dark"]
+  .customer-testimonial-root
+  .spotlight-controls
+  button:focus-visible,
+[data-theme="dark"] .footer-root a:focus-visible {
+  outline-color: var(--night-accent);
+}
+
+/* Secondary text */
+[data-theme="dark"] .navigation-ai-video-root .subline,
+[data-theme="dark"] .navigation-ai-video-root .dropdown small,
+[data-theme="dark"] .navigation-ai-video-root nav > a,
+[data-theme="dark"] .navigation-ai-video-root .nav-shell > button,
+[data-theme="dark"] .made-to-be-seen-root .scatter-copy p,
+[data-theme="dark"] .you-describe-arcade-builds-root .body,
+[data-theme="dark"] .arcade-wherever-you-work-root .product-copy p,
+[data-theme="dark"] .customer-testimonial-root .spotlight-role,
+[data-theme="dark"] .signup-and-sales-call-to-root h1 span,
+[data-theme="dark"] .footer-root .footer-link,
+[data-theme="dark"] .footer-root .ask-ai-title,
+[data-theme="dark"] .footer-root .copyright {
+  color: var(--night-muted);
+}
+[data-theme="dark"] .footer-root .footer-link:hover {
+  color: var(--night-text);
+}
+
+/* Line art drawn in black with, at most, white details */
+[data-theme="dark"] .navigation-ai-video-root .cursor,
+[data-theme="dark"] .customer-trust-root .all-logos img,
+[data-theme="dark"]
+  .editable-on-brand-ai-video-root
+  :is(.arc-ring, .arc-cursor),
+[data-theme="dark"] .arcade-wherever-you-work-root .product-name img,
+[data-theme="dark"] .footer-root img {
+  filter: invert(1);
+}
+
+/* Navigation and hero */
+[data-theme="dark"] .navigation-ai-video-root header {
+  background: var(--night-page);
+}
+[data-theme="dark"] .navigation-ai-video-root .seedee-mark {
+  color: var(--night-text);
+}
+[data-theme="dark"] .navigation-ai-video-root .seedee-mark svg {
+  color: var(--night-accent);
+}
+[data-theme="dark"]
+  .navigation-ai-video-root
+  :is(nav > a, .nav-shell > button):hover,
+[data-theme="dark"] .navigation-ai-video-root .opened > button {
+  background: #ffffff1a;
+}
+[data-theme="dark"] .navigation-ai-video-root .dropdown {
+  background: var(--night-surface);
+  border-color: var(--night-line);
+  box-shadow: 0 12px 18px -10px #000000a6;
+}
+[data-theme="dark"] .navigation-ai-video-root .dropdown > a:hover,
+[data-theme="dark"] .navigation-ai-video-root .plus:hover {
+  background: var(--night-raised);
+}
+/* The painting's white sky takes on the colour behind it, which turns the
+   meadow to dusk and leaves the characters in front fully lit. */
+[data-theme="dark"] .navigation-ai-video-root .meadow-art {
+  background: linear-gradient(var(--night-page) 30%, #41594f 72%, #57786a);
+}
+[data-theme="dark"] .navigation-ai-video-root .meadow-hills {
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .navigation-ai-video-root .prompt {
+  background: var(--night-surface);
+  box-shadow:
+    0 0 0 1px var(--night-line),
+    0 8px 20px #00000040;
+}
+[data-theme="dark"] .navigation-ai-video-root .prompt textarea {
+  color: var(--night-text);
+}
+[data-theme="dark"] .navigation-ai-video-root .prompt textarea::placeholder {
+  color: #8c978f;
+}
+[data-theme="dark"] .navigation-ai-video-root .error textarea::placeholder,
+[data-theme="dark"] .navigation-ai-video-root .error-text {
+  color: #ff9d92;
+}
+[data-theme="dark"] .navigation-ai-video-root .error:has(.error-text) textarea {
+  color: transparent;
+}
+[data-theme="dark"] .navigation-ai-video-root .suggestions button {
+  background: var(--night-surface);
+  border-color: var(--night-line);
+  color: #c5cdc6;
+}
+[data-theme="dark"] .navigation-ai-video-root .suggestions button:hover {
+  border-color: #6d7a70;
+  color: var(--night-text);
+}
+[data-theme="dark"] .navigation-ai-video-root .mobile-toggle {
+  background: var(--night-raised);
+}
+@media (max-width: 991px) {
+  [data-theme="dark"]
+    .navigation-ai-video-root
+    :is(.mobile-expanded, nav.mobile-open) {
+    background: var(--night-surface);
+  }
+  [data-theme="dark"] .navigation-ai-video-root .mobile-scrim {
+    background: #0009;
+  }
+  [data-theme="dark"] .navigation-ai-video-root .mobile-actions a {
+    background: var(--night-raised);
+  }
+}
+
+/* Statement */
+[data-theme="dark"] .editable-on-brand-ai-video-root .statement-section {
+  background: var(--night-page);
+}
+[data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo[data-face="0"] {
+  background: var(--night-text);
+}
+[data-theme="dark"] .editable-on-brand-ai-video-root .arc-logo > img {
+  filter: invert(1);
+}
+[data-theme="dark"] .editable-on-brand-ai-video-root .arc-swatch {
+  border-color: var(--night-page);
+  box-shadow: 0 0 0 0.024em #ffffff4d;
+}
+
+/* Feature list */
+[data-theme="dark"] .you-describe-arcade-builds-root .surface {
+  background: var(--night-surface);
+}
+[data-theme="dark"]
+  .you-describe-arcade-builds-root
+  :is(.entry:hover, .entry.selected) {
+  background: var(--night-raised);
+}
+
+/* Product cards */
+[data-theme="dark"] .arcade-wherever-you-work-root .product-card {
+  background: var(--night-surface);
+}
+[data-theme="dark"] .arcade-wherever-you-work-root .product-card::after {
+  border-color: #ffffff14;
+}
+
+/* Testimonials. The selected clip keeps its bright gradient and black label. */
+[data-theme="dark"]
+  .customer-testimonial-root
+  :is(.testimonial-section, .spotlight-controls button) {
+  background: var(--night-page);
+}
+[data-theme="dark"]
+  .customer-testimonial-root
+  :is(.spotlight-clip, .spotlight-ghost) {
+  background: var(--night-raised);
+}
+[data-theme="dark"]
+  .customer-testimonial-root
+  .spotlight-clip:not(.selected)
+  .spotlight-label {
+  color: var(--night-text);
+  opacity: 0.6;
+}
+[data-theme="dark"]
+  .customer-testimonial-root
+  .spotlight-clip:not(.selected):hover
+  .spotlight-label {
+  opacity: 0.85;
+}
+[data-theme="dark"] .customer-testimonial-root .spotlight-playhead,
+[data-theme="dark"] .customer-testimonial-root .spotlight-playhead::before {
+  background: var(--night-text);
+}
+[data-theme="dark"] .customer-testimonial-root .spotlight-cursor img {
+  filter: invert(1) drop-shadow(0 1px 2px #000000b3);
+}
+[data-theme="dark"] .customer-testimonial-root .spotlight-mark path {
+  fill: #59645c;
+}
+[data-theme="dark"]
+  .customer-testimonial-root
+  .spotlight-mark
+  path[fill="none"] {
+  fill: none;
+  stroke: #59645c;
+}
+[data-theme="dark"] .customer-testimonial-root .spotlight-controls button {
+  border-color: var(--night-line);
+  color: var(--night-text);
+}
+
+/* Call to action and footer */
+[data-theme="dark"] .signup-and-sales-call-to-root .signup-cta,
+[data-theme="dark"] .footer-root .footer-section {
+  background: var(--night-page);
+}
+[data-theme="dark"] .signup-and-sales-call-to-root .button.secondary {
+  background: transparent;
+  border-color: var(--night-line);
+  color: var(--night-text);
+}
+[data-theme="dark"] .signup-and-sales-call-to-root .button.secondary:hover {
+  background: var(--night-surface);
+}
+[data-theme="dark"] .footer-root .separator {
+  background: var(--night-raised);
+}
+[data-theme="dark"] .footer-root :is(.social-link, .ai-link) {
+  background: var(--night-raised);
+}
+[data-theme="dark"] .footer-root :is(.social-link, .ai-link):hover {
+  background: var(--night-line);
+}

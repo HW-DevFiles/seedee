@@ -1,15 +1,16 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #000000;
-  --color-card: #ffffff;
-  --color-card-foreground: #000000;
-  --color-muted: #f4f4f5;
-  --color-muted-foreground: #71717a;
-  --color-border: #e5e7eb;
-  --color-primary: #000000;
-  --color-primary-foreground: #ffffff;
+  --color-background: var(--night-page, #ffffff);
+  --color-foreground: var(--night-text, #000000);
+  --color-card: var(--night-surface, #ffffff);
+  --color-card-foreground: var(--night-text, #000000);
+  --color-muted: var(--night-raised, #f4f4f5);
+  --color-muted-foreground: var(--night-muted, #71717a);
+  --color-border: var(--night-line, #e5e7eb);
+  --color-primary: var(--night-text, #000000);
+  --color-primary-foreground: var(--night-page, #ffffff);
 }
 
 /* Each captured section owns its stacking context so its negative z-index

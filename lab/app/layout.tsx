@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { themeScript } from "@/lib/theme";
+import "./theme.css";
 
 export const metadata: Metadata = {
   title: "Seedee — Independent software lab",
@@ -13,8 +15,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
           <style>
             {"[data-reveal]{opacity:1!important;transform:none!important}"}

@@ -43,6 +43,7 @@ npm run check      # lint, typecheck and build together
 ## Notes
 
 - The global styles in `app/globals.css` define the palette, native system fonts, spacing, buttons and shared navigation. CSS modules hold page and section styles.
+- Dark mode follows the system setting until a visitor picks a theme with the header toggle. `lib/theme.ts` sets `data-theme` on `<html>` before first paint, `app/theme.css` holds the dark palette, and `app/arcade-dark.css` restyles the home page sections so the captures in `src/sections` stay verbatim.
 - The mobile menu, project comparison, use cases and FAQ use native disclosure controls. Reduced motion keeps content visible at first paint and disables hover movement and smooth scrolling.
 - [Local artwork](assets/README.md) includes two illustrated backgrounds alongside the original characters and app icon.
 - MiniMii is coming soon and the Seedee app is in the lab. Until a public contact address is available, the contact section in `components/questions.tsx` directs readers to the FAQ.

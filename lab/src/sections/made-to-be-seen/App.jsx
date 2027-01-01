@@ -1,50 +1,44 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
-const media = [
+import React, { useEffect, useRef } from "react";
+
+const cards = [
   {
-    name: "MagicPath Team Accounts",
-    poster:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/poster-0.png",
-    video:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/video-0.mp4",
+    name: "Cyrus",
+    kind: "character",
+    src: "/cyrus.png",
+    alt: "MiniMii Cyrus in a striped knit sweater",
   },
   {
-    name: "Lovable Launch Film",
-    poster:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/poster-1.png",
-    video:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/video-1.mp4",
+    name: "The desk",
+    kind: "photo",
+    src: "/desk.webp",
+    alt: "A desk with a monitor showing a meadow",
   },
   {
-    name: "Cursor 2.0 Launch",
-    poster:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/poster-2.png",
-    video:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/video-2.mp4",
+    name: "MiniMii",
+    kind: "icon",
+    src: "/minimii-icon.png",
+    alt: "MiniMii icon",
   },
   {
-    name: "Kong AI Cost Management Launch",
-    poster:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/poster-3.png",
-    video:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/video-3.mp4",
+    name: "Mags",
+    kind: "character",
+    src: "/mags.png",
+    alt: "MiniMii Mags waving, with glasses and a varsity cardigan",
   },
   {
-    name: "Moonmap: Manage to Profitability",
-    poster:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/poster-4.png",
-    video:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/video-4.mp4",
+    name: "The meadow",
+    kind: "meadow",
+    src: "/meadow.webp",
+    alt: "A green meadow with hills and flowers",
   },
   {
-    name: "The Self-Driving Company",
-    poster:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/poster-5.png",
-    video:
-      "https://assets.21st.dev/42nd/studio/ceb3291158a27efead7ee36c88002b0b746d7f9e90e3e41958756a93e24175f3/assets/video-5.mp4",
+    name: "Coming soon",
+    kind: "note",
+    text: "Coming soon on macOS and iPhone",
   },
 ];
-const playbackSettings = { volume: 1, muted: false };
+
 const angles = [-4, 3, -3, 4, 3, -4],
   pile = [
     [-38, -28],
@@ -64,268 +58,7 @@ const springCurve = (bounce = 0.2) =>
     return `${i === 60 ? 1 : v} ${t * 100}%`;
   }).join(",") +
   ")";
-const format = (t) =>
-  `${Math.floor((t || 0) / 60)}:${String(Math.floor((t || 0) % 60)).padStart(2, "0")}`;
-function Icon({ name }) {
-  const paths = {
-    play: "M6 4l10 6-10 6Z",
-    pause: "M7 4v12M13 4v12",
-    close: "m5 5 10 10M15 5 5 15",
-    sound: "M9 6 13 3v14l-4-3H5V6Zm7 1q3 3 0 6",
-    muted: "M9 6 13 3v14l-4-3H5V6Zm7 2 3 4m0-4-3 4",
-    expand: "M3 8V4h5m4 0h5v4m0 4v4h-5m-4 0H3v-4",
-  };
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      fill={name === "play" ? "currentColor" : "none"}
-      aria-hidden="true"
-    >
-      <path
-        d={paths[name]}
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-function Player({ item, onClose }) {
-  const dialog = useRef(),
-    frame = useRef(),
-    video = useRef(),
-    timer = useRef(),
-    closing = useRef(false);
-  const [fullscreen, setFullscreen] = useState(false);
-  const [idle, setIdle] = useState(false),
-    [paused, setPaused] = useState(false),
-    [muted, setMuted] = useState(false),
-    [volume, setVolume] = useState(1),
-    [time, setTime] = useState(0),
-    [duration, setDuration] = useState(0),
-    [ready, setReady] = useState(false),
-    [hoverTime, setHoverTime] = useState(0),
-    [hoverX, setHoverX] = useState(0);
-  const wake = () => {
-    setIdle(false);
-    clearTimeout(timer.current);
-    if (!video.current?.paused)
-      timer.current = setTimeout(() => setIdle(true), 2600);
-  };
-  const toggle = () => {
-    let v = video.current;
-    v.paused ? v.play().catch(() => {}) : v.pause();
-    wake();
-  };
-  const full = () => {
-    if (document.fullscreenElement) document.exitFullscreen?.();
-    else frame.current.requestFullscreen?.();
-    wake();
-  };
-  useEffect(() => {
-    const changed = () => setFullscreen(!!document.fullscreenElement);
-    document.addEventListener("fullscreenchange", changed);
-    return () => document.removeEventListener("fullscreenchange", changed);
-  }, []);
-  const pose = () => {
-    let b = item.card.getBoundingClientRect(),
-      h = frame.current.getBoundingClientRect();
-    return `translate(${b.x + b.width / 2 - h.x - h.width / 2}px,${b.y + b.height / 2 - h.y - h.height / 2}px) rotate(${angles[item.index]}deg) scale(${item.card.offsetWidth / h.width})`;
-  };
-  const close = async () => {
-    if (closing.current) return;
-    closing.current = true;
-    dialog.current.classList.add("is-closing");
-    clearTimeout(timer.current);
-    video.current.pause();
-    if (document.fullscreenElement) await document.exitFullscreen();
-    setReady(false);
-    frame.current.animate([{ transform: "none" }, { transform: pose() }], {
-      duration: reduced() ? 0 : 340,
-      easing: springCurve(0),
-      fill: "forwards",
-    });
-    dialog.current
-      .querySelector(".am-player__scrim")
-      .animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 220,
-        fill: "forwards",
-      });
-    setTimeout(() => {
-      dialog.current.close();
-      onClose();
-      item.card.style.visibility = "";
-      item.card.querySelector("a").focus({ preventScroll: true });
-    }, 340);
-  };
-  useEffect(() => {
-    dialog.current.showModal();
-    document.documentElement.style.overflow = "hidden";
-    video.current.volume = playbackSettings.volume;
-    video.current.muted = playbackSettings.muted;
-    const from = pose();
-    item.card.style.visibility = "hidden";
-    frame.current.animate([{ transform: from }, { transform: "none" }], {
-      duration: reduced() ? 0 : 550,
-      easing: springCurve(0.2),
-    });
-    dialog.current
-      .querySelector(".am-player__scrim")
-      .animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
-    let start = setTimeout(() => {
-      video.current.play().catch(() => {});
-      wake();
-    }, 340);
-    return () => {
-      clearTimeout(start);
-      clearTimeout(timer.current);
-      document.documentElement.style.overflow = "";
-      item.card.style.visibility = "";
-    };
-  }, []);
-  return (
-    <dialog
-      ref={dialog}
-      className={`am-player ${idle ? "is-idle" : ""}`}
-      aria-label={"Play " + item.name}
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onPointerMove={wake}
-      onKeyDown={(e) => {
-        if (e.target.tagName === "INPUT") return;
-        let k = e.key.toLowerCase();
-        if (k === "k" || (k === " " && e.target.tagName !== "BUTTON")) {
-          e.preventDefault();
-          toggle();
-        }
-        if (k === "m") {
-          video.current.muted = !video.current.muted;
-          wake();
-        }
-        if (k === "f") full();
-        if (k === "arrowright" || k === "arrowleft") {
-          video.current.currentTime = Math.max(
-            0,
-            Math.min(duration, time + (k === "arrowright" ? 5 : -5)),
-          );
-          wake();
-        }
-      }}
-    >
-      <div className="am-player__scrim" onClick={close} />
-      <div ref={frame} className="am-player__frame">
-        <img className="am-player__poster" src={item.poster} alt="" />
-        <video
-          ref={video}
-          className="am-player__video"
-          style={{ opacity: ready ? 1 : 0 }}
-          src={item.video}
-          playsInline
-          preload="auto"
-          onClick={toggle}
-          onPlaying={() => setReady(true)}
-          onTimeUpdate={(e) => setTime(e.target.currentTime)}
-          onLoadedMetadata={(e) => setDuration(e.target.duration)}
-          onPlay={() => {
-            setPaused(false);
-            wake();
-          }}
-          onPause={() => {
-            setPaused(true);
-            setIdle(false);
-            clearTimeout(timer.current);
-          }}
-          onVolumeChange={(e) => {
-            setMuted(e.target.muted);
-            setVolume(e.target.volume);
-            playbackSettings.volume = e.target.volume;
-            playbackSettings.muted = e.target.muted;
-          }}
-        />
-        <button
-          className="am-player__close"
-          aria-label="Close video"
-          onClick={close}
-        >
-          <Icon name="close" />
-        </button>
-        <div className="am-player__bar">
-          <button
-            aria-label={paused ? "Play video" : "Pause video"}
-            onClick={toggle}
-          >
-            <Icon name={paused ? "play" : "pause"} />
-          </button>
-          <span className="am-player__time">
-            {format(time)} / {format(duration)}
-          </span>
-          <div
-            className="am-player__seek"
-            style={{ "--hover-x": hoverX + "%" }}
-            onPointerMove={(e) => {
-              let b = e.currentTarget.getBoundingClientRect(),
-                p = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width));
-              setHoverTime(duration * p);
-              setHoverX(p * 100);
-            }}
-          >
-            <span className="am-player__preview">{format(hoverTime)}</span>
-            <input
-              aria-label="Seek video"
-              type="range"
-              min="0"
-              max="1000"
-              value={duration ? (time / duration) * 1000 : 0}
-              style={{
-                "--played": ((time / duration) * 100 || 0) + "%",
-                "--buffered": "100%",
-              }}
-              onInput={(e) => {
-                video.current.currentTime = (e.target.value / 1000) * duration;
-                setTime(video.current.currentTime);
-                wake();
-              }}
-            />
-          </div>
-          <button
-            aria-label={muted || volume === 0 ? "Unmute video" : "Mute video"}
-            onClick={() => {
-              video.current.muted = !muted;
-              wake();
-            }}
-          >
-            <Icon name={muted || volume === 0 ? "muted" : "sound"} />
-          </button>
-          <input
-            className="am-player__volume"
-            type="range"
-            aria-label="Volume"
-            min="0"
-            max="100"
-            value={muted ? 0 : volume * 100}
-            style={{ "--played": (muted ? 0 : volume * 100) + "%" }}
-            onInput={(e) => {
-              video.current.volume = e.target.value / 100;
-              video.current.muted = false;
-              wake();
-            }}
-          />
-          <button
-            aria-label={fullscreen ? "Exit full screen" : "Full screen"}
-            onClick={full}
-          >
-            <Icon name="expand" />
-          </button>
-        </div>
-      </div>
-    </dialog>
-  );
-}
+
 export default function App() {
   const section = useRef(),
     stage = useRef(),
@@ -334,7 +67,6 @@ export default function App() {
     target = useRef({ x: -200, y: -200 }),
     position = useRef({ x: -200, y: -200, vx: 0, vy: 0 }),
     shown = useRef(false);
-  const [active, setActive] = useState(null);
   const show = (on) => {
     shown.current = on;
     dot.current.style.opacity = on ? 1 : 0;
@@ -374,17 +106,6 @@ export default function App() {
       window.removeEventListener("scroll", scroll);
     };
   }, []);
-  useEffect(() => {
-    const videos = [...section.current.querySelectorAll("video")];
-    const update = () =>
-      videos.forEach((v) => {
-        if (!active && !document.hidden && !reduced()) v.play().catch(() => {});
-        else v.pause();
-      });
-    update();
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, [active]);
   useEffect(() => {
     let animations = [];
     const bind = () => {
@@ -465,31 +186,31 @@ export default function App() {
       <section
         className="scatter-section"
         ref={section}
-        aria-label="Made at Seedee"
+        aria-label="Made in the Seedee lab"
       >
         <div className="scatter-stage" ref={stage}>
           <div className="scatter-copy">
-            <h2>Made to be seen</h2>
+            <h2>Made in the Seedee lab</h2>
             <p>
-              Explore small things we are making,
+              MiniMii is a small illustrated companion
               <br />
-              shaping, and sharing.
+              for your Mac and iPhone.
             </p>
             <a className="btn" href="/minimii/">
               Explore MiniMii
             </a>
           </div>
           <div className="scatter-cards">
-            {media.map((m, i) => (
+            {cards.map((card, i) => (
               <div
                 className="scatter-card"
-                key={m.name}
+                key={card.name}
                 style={{ "--angle": angles[i] + "deg" }}
               >
                 <a
                   className="scatter-card-trigger"
-                  aria-label={"Play " + m.name}
-                  href={m.video}
+                  aria-label={"Open MiniMii, " + card.name}
+                  href="/minimii/"
                   onPointerEnter={(e) => {
                     if (e.pointerType !== "mouse" || reduced()) return;
                     const c = e.currentTarget.parentElement;
@@ -513,35 +234,24 @@ export default function App() {
                     (dot.current.style.transform = "scale(.88)")
                   }
                   onPointerUp={() => (dot.current.style.transform = "scale(1)")}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey) return;
-                    e.preventDefault();
-                    let c = e.currentTarget.parentElement;
-                    show(false);
-                    setActive({ ...m, index: i, card: c });
-                    c.style.rotate = "0deg";
-                    c.style.scale = 1;
-                  }}
                 >
-                  <img
-                    className="scatter-card-image"
-                    src={m.poster}
-                    alt=""
-                    onLoad={() => window.dispatchEvent(new Event("resize"))}
-                  />
-                  <video
-                    className="scatter-card-preview"
-                    src={m.video}
-                    muted
-                    loop
-                    playsInline
-                    autoPlay
-                    aria-hidden="true"
-                    onTimeUpdate={(e) => {
-                      if (e.target.currentTime >= 12) e.target.currentTime = 0;
-                    }}
-                    onPlaying={(e) => e.target.classList.add("is-playing")}
-                  />
+                  <span
+                    className={"scatter-card-face scatter-card-" + card.kind}
+                  >
+                    {card.src ? (
+                      <img
+                        className="scatter-card-image"
+                        src={card.src}
+                        alt={card.alt}
+                        onLoad={() => window.dispatchEvent(new Event("resize"))}
+                      />
+                    ) : null}
+                    {card.kind === "note" ? (
+                      <span className="scatter-card-note">{card.text}</span>
+                    ) : (
+                      <span className="scatter-card-label">{card.name}</span>
+                    )}
+                  </span>
                 </a>
               </div>
             ))}
@@ -549,9 +259,8 @@ export default function App() {
         </div>
       </section>
       <div className="am-play-cursor" ref={cursor}>
-        <span ref={dot}>Play</span>
+        <span ref={dot}>Open</span>
       </div>
-      {active && <Player item={active} onClose={() => setActive(null)} />}
     </main>
   );
 }

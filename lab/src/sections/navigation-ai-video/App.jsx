@@ -20,13 +20,6 @@ const resources = [
   ["Changelog", "What is new", "/minimii/"],
   ["Notes", "Stories from the desk", "/minimii/"],
 ];
-const ideas = [
-  ["MiniMii", "Tell me about MiniMii, the little company for your desktop."],
-  ["Characters", "Who can live on my desktop?"],
-  ["Outfits", "What outfits can my character wear?"],
-  ["Plugins", "What plugins does MiniMii have?"],
-  ["Seedee", "What is the Seedee app?"],
-];
 function Words({ text, start = 0 }) {
   return (
     <span className="words">
@@ -102,11 +95,8 @@ function Menu({ name, items, open, setOpen }) {
 }
 export default function App() {
   const [open, setOpen] = useState(""),
-    [mobile, setMobile] = useState(false),
-    [value, setValue] = useState(""),
-    [error, setError] = useState("");
-  const field = useRef(),
-    hero = useRef(),
+    [mobile, setMobile] = useState(false);
+  const hero = useRef(),
     line = useRef(),
     current = useRef(null),
     target = useRef(0),
@@ -132,7 +122,7 @@ export default function App() {
       current.current = target.current;
       paint(current.current);
     }
-    line.current.classList.toggle("visible", !e.target.closest(".prompt"));
+    line.current.classList.add("visible");
     if (!frame.current) {
       let last = performance.now();
       function tick(t) {
@@ -168,13 +158,6 @@ export default function App() {
       cancelAnimationFrame(frame.current);
     };
   }, []);
-  function submit() {
-    setError(
-      value.trim()
-        ? "Thanks! This is a design preview — say hi in the footer."
-        : "Ask about Seedee to get started...",
-    );
-  }
   return (
     <main className="reconstruction">
       {mobile && (
@@ -262,68 +245,6 @@ export default function App() {
         <p className="subline">
           Independent software lab. Personal tools, thoughtfully made.
         </p>
-        <div className={"prompt " + (error ? "error" : "")}>
-          <textarea
-            ref={field}
-            aria-label="Ask about Seedee"
-            placeholder={error || "Ask about MiniMii or the Seedee app..."}
-            value={value}
-            maxLength={20000}
-            onFocus={() => setError("")}
-            onChange={(e) => {
-              setValue(e.target.value);
-              setError("");
-            }}
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
-                e.preventDefault();
-                submit();
-              }
-            }}
-          />
-          {error && value && (
-            <span className="error-text" role="status">
-              {error}
-            </span>
-          )}
-          <a href={auth} className="plus" aria-label="Open MiniMii">
-            +
-          </a>
-          <button
-            className="send"
-            aria-label="Send your question"
-            onClick={submit}
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18">
-              <path
-                d="M9 14.25V3.75m-4.75 4.75L9 3.75l4.75 4.75"
-                stroke="white"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            </svg>
-          </button>
-          <div className="suggestions" aria-label="Prompt ideas">
-            {ideas.map(([name, prompt]) => (
-              <button
-                key={name}
-                onClick={() => {
-                  setValue(prompt);
-                  setError("");
-                  field.current.focus();
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
     </main>
   );

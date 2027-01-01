@@ -41,8 +41,7 @@
       Arial,
       sans-serif;
   }
-  button,
-  textarea {
+  button {
     font: inherit;
   }
   button,
@@ -314,121 +313,10 @@
     animation-delay: 0.17s;
   }
   .subline {
-    margin: 28px 0 48px;
+    margin: 28px 0 0;
     color: #333;
     position: relative;
     animation: navigation-ai-video-rise 0.6s 0.3s both;
-  }
-  .prompt {
-    height: 148px;
-    width: 680px;
-    max-width: 100%;
-    border-radius: 16px;
-    background: #fff;
-    position: relative;
-    box-shadow:
-      0 0 0 1px #0002,
-      0 2px 3px #00000012,
-      0 8px 14px #0000000d;
-    animation: navigation-ai-video-rise 0.6s 0.45s both;
-  }
-  .prompt textarea {
-    display: block;
-    resize: none;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    color: #000;
-    padding: 16px 16px 48px;
-    outline: none;
-    border: 0;
-    border-radius: 16px;
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .prompt textarea::placeholder {
-    color: #a3a3a3;
-    opacity: 1;
-  }
-  .plus,
-  .send {
-    position: absolute;
-    bottom: 8px;
-    width: 32px;
-    height: 32px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    transition:
-      opacity 160ms,
-      transform 160ms,
-      background 160ms;
-  }
-  .plus {
-    left: 8px;
-    font-size: 24px;
-    font-weight: 300;
-  }
-  .plus:hover {
-    background: #f5f5f5;
-  }
-  .send {
-    right: 8px;
-    background: black;
-    color: white;
-    padding: 0;
-  }
-  .send:hover {
-    opacity: 0.7;
-  }
-  .send:active,
-  .plus:active,
-  .suggestions button:active {
-    transform: scale(0.97);
-  }
-  .suggestions {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 20px);
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .suggestions button {
-    height: 32px;
-    padding: 0 12px;
-    border: 1px solid #0003;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    color: #0009;
-    background: #fff;
-    white-space: nowrap;
-    transition:
-      color 160ms,
-      border-color 160ms,
-      transform 160ms;
-  }
-  .suggestions button:hover {
-    color: #000c;
-    border-color: #0006;
-  }
-  .error textarea::placeholder,
-  .error-text {
-    color: #b42318;
-  }
-  .error:has(.error-text) textarea {
-    color: transparent;
-  }
-  .error-text {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    right: 16px;
-    pointer-events: none;
   }
   .scrubber {
     position: absolute;
@@ -550,17 +438,11 @@
     .subline {
       font-size: 14px;
       text-align: center;
-      margin: 24px 0 40px;
+      margin: 24px 0 0;
       max-width: 280px;
     }
     .scrubber {
       display: none;
-    }
-    .suggestions {
-      gap: 6px;
-    }
-    .prompt textarea {
-      font-size: 14px;
     }
     .art > img {
       top: -118px;
@@ -661,16 +543,13 @@
       text-wrap: balance;
       width: 100%;
       max-width: 342px;
-      margin: 28px 0 48px;
+      margin: 28px 0 0;
     }
     .art > img {
       top: -100px;
     }
     .mobile-toggle {
       min-width: 66px;
-    }
-    .suggestions {
-      gap: 8px;
     }
     nav.mobile-open > a,
     .mobile-open .nav-shell > button {
@@ -753,9 +632,6 @@
   }
   .subline {
     animation-delay: 0.34s;
-  }
-  .prompt {
-    animation-delay: 0.46s;
   }
   .gradient {
     --pill-offset: 4px;

@@ -19,7 +19,6 @@
 }
 
 /* Primary buttons */
-[data-theme="dark"] .navigation-ai-video-root .send,
 [data-theme="dark"] .made-to-be-seen-root .btn,
 [data-theme="dark"] .you-describe-arcade-builds-root .cta,
 [data-theme="dark"] .arcade-wherever-you-work-root .button,
@@ -30,9 +29,6 @@
 [data-theme="dark"] .navigation-ai-video-root .black {
   background: var(--night-text) !important;
   color: var(--night-page) !important;
-}
-[data-theme="dark"] .navigation-ai-video-root .send path {
-  stroke: var(--night-page);
 }
 [data-theme="dark"] .made-to-be-seen-root .btn:hover,
 [data-theme="dark"] .you-describe-arcade-builds-root .cta:hover,
@@ -104,8 +100,7 @@
   border-color: var(--night-line);
   box-shadow: 0 12px 18px -10px #000000a6;
 }
-[data-theme="dark"] .navigation-ai-video-root .dropdown > a:hover,
-[data-theme="dark"] .navigation-ai-video-root .plus:hover {
+[data-theme="dark"] .navigation-ai-video-root .dropdown > a:hover {
   background: var(--night-raised);
 }
 [data-theme="dark"] .navigation-ai-video-root .subline {
@@ -127,34 +122,6 @@
     linear-gradient(to top, #c3cfc6, #9dada2 207px, #465049 518px);
   background-blend-mode: multiply;
   mask: url("/meadow-hills.webp") center / 100% 100%;
-}
-[data-theme="dark"] .navigation-ai-video-root .prompt {
-  background: var(--night-surface);
-  box-shadow:
-    0 0 0 1px var(--night-line),
-    0 8px 20px #00000040;
-}
-[data-theme="dark"] .navigation-ai-video-root .prompt textarea {
-  color: var(--night-text);
-}
-[data-theme="dark"] .navigation-ai-video-root .prompt textarea::placeholder {
-  color: #8c978f;
-}
-[data-theme="dark"] .navigation-ai-video-root .error textarea::placeholder,
-[data-theme="dark"] .navigation-ai-video-root .error-text {
-  color: #ff9d92;
-}
-[data-theme="dark"] .navigation-ai-video-root .error:has(.error-text) textarea {
-  color: transparent;
-}
-[data-theme="dark"] .navigation-ai-video-root .suggestions button {
-  background: var(--night-surface);
-  border-color: var(--night-line);
-  color: #c5cdc6;
-}
-[data-theme="dark"] .navigation-ai-video-root .suggestions button:hover {
-  border-color: #6d7a70;
-  color: var(--night-text);
 }
 [data-theme="dark"] .navigation-ai-video-root .mobile-toggle {
   background: var(--night-raised);
